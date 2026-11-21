@@ -28,11 +28,18 @@ const translations = {
     'journey.label': 'Onze Reis', 'journey.h2': 'Onze Reis naar Kerlingarfjöll',
     'journey.intro': 'Elk avontuur bracht ons een klein beetje dichter bij deze dag.',
     'journey.item1.title': 'Eerste ontmoeting', 'journey.item2.title': 'Eerste afspraak',
+    'journey.item1.date': '18 november 2019', 'journey.item2.date': '4 december 2019',
+    'journey.item3.date': '4 januari 2020', 'journey.item5.date': '26 september 2023',
+    'journey.perspective.jeremy': 'Jérémy’s perspectief', 'journey.perspective.marielle': 'Mariëlle’s perspectief',
+    'journey.item1.jeremy': 'Verhaal volgt nog.', 'journey.item1.marielle': 'Verhaal volgt nog.',
+    'journey.item2.jeremy': 'Verhaal volgt nog.', 'journey.item2.marielle': 'Verhaal volgt nog.',
+    'journey.item6.jeremy': 'Verhaal volgt nog.', 'journey.item6.marielle': 'Verhaal volgt nog.',
     'journey.item3.title': 'Verliefd worden', 'journey.item4.title': 'Eerste groot avontuur',
     'journey.item5.title': 'Een leven opbouwen samen', 'journey.item6.title': 'IJsland avontuur',
+    'journey.item6.date': '12 september 2025',
     'journey.item7.title': 'Kerlingarfjöll', 'journey.item7.label': 'Het Aanzoek', 'journey.item7.date': '15 september 2025',
     'journey.item7.text': 'Hoog in de bergen van Kerlingarfjöll, omgeven door IJslands adembenemend landschap, begon ons nieuwe hoofdstuk.',
-    'journey.item8.title': 'Verloving', 'journey.item9.title': 'Trouwdag',
+    'journey.item9.title': 'Trouwdag',
     'journey.item9.text': 'We kunnen niet wachten om dit nieuwe hoofdstuk te vieren met onze familie en vrienden.',
     'journey.continues': 'De reis gaat verder\u2026', 'journey.btn': 'Lees het aanzoeksverhaal',
     // Proposal
@@ -47,7 +54,10 @@ const translations = {
     'story.h3_chapter': 'Het volgende hoofdstuk',
     'story.p_chapter': 'Voeg hier een korte introductie van het huwelijksfeest toe.',
     'proposal.label': 'Het Aanzoek', 'proposal.h2': 'Het aanzoek bij Kerlingarfjöll',
+    'proposal.pronunciation.play': 'Luister in het IJslands', 'proposal.pronunciation.error': 'De uitspraak kon niet worden afgespeeld.',
     'proposal.h3_journey': 'De reis erheen', 'proposal.h3_moment': 'Het moment', 'proposal.h3_answer': 'Het antwoord',
+    'proposal.moment.jeremy': 'Verhaal volgt nog.', 'proposal.moment.marielle': 'Verhaal volgt nog.',
+    'proposal.perspective.jeremy': 'Verhaal volgt nog.', 'proposal.perspective.marielle': 'Verhaal volgt nog.',
     'proposal.location_caption': 'Kerlingarfjöll, IJsland · 64°38\'41.8"N 19°17\'14.9"W',
     'wind.label': 'Een beetje IJslandse wind', 'wind.h2': 'Roep de wind op',
     'wind.lead.instruction': 'Blaas in je microfoon en laat de wind opsteken.',
@@ -57,6 +67,7 @@ const translations = {
     'wind.status_success': 'Windkracht bereikt. Kijk wat er gebeurt!', 'wind.status_unavailable': 'De microfoon is niet beschikbaar. Roep de wind op met de knop.',
     // Wedding Day
     'wedding.label': 'De Grote Dag', 'wedding.h2': 'De Trouwdag',
+    'wedding.petals.hide': 'Bloemblaadjes verbergen', 'wedding.petals.show': 'Bloemblaadjes tonen',
     'wedding.date': 'Woensdag, 26 mei 2027',
     'wedding.arr.time': '14:30', 'wedding.arr.desc': 'Aankomst gasten & welkom', 'wedding.arr.note': 'Neem rustig de tijd om aan te komen en elkaar te begroeten.',
     'wedding.cer.time': '15:00', 'wedding.cer.desc': 'Huwelijksceremonie', 'wedding.cer.note': 'Een moment voor ons ja-woord.',
@@ -101,7 +112,8 @@ const translations = {
     'dresscode.lead.description': 'Feestelijk en verzorgd, precies tussen casual en formeel in.',
     'dresscode.style.h': 'Stijl', 'dresscode.style.text': 'Kies een nette midi-, thee- of knielange jurk, een chic pak of een verzorgde jumpsuit.', 'dresscode.colours.h': 'Kleur en materiaal', 'dresscode.colours.text': 'Zomerse kleuren en luchtige stoffen zijn welkom. Nette schoenen en een verzorgde afwerking passen perfect bij de gelegenheid.', 'dresscode.practical.h': 'Praktische opmerkingen',
     'dresscode.guide.link': 'Bekijk de dresscode-gids', 'dresscode.back': 'Terug naar site', 'dresscode.guide.label': 'Dresscode', 'dresscode.guide.title': 'Dresscode', 'dresscode.guide.theme': 'Dresscode: Cocktail Attire', 'dresscode.guide.h1': 'Dresscode: Cocktail Attire', 'dresscode.guide.lead': 'We kijken ernaar uit om samen met jullie te vieren. Hieronder vind je een kleine richtlijn, zodat iedereen zich prettig en passend voelt.', 'dresscode.guide.intro.h': 'Een kleine richtlijn voor onze dag',
-    'dresscode.guide.intro.p1': 'Voor de dresscode hebben we gekozen voor cocktail attire. Met deze dresscode zoeken we de mooie balans tussen feestelijk en verzorgd. Een outfit met iets extra’s mag, zolang je je er prettig in voelt.', 'dresscode.guide.intro.p2': 'Zie het als een stijlvolle middenweg: eleganter dan casual, maar niet formeel als black tie.', 'dresscode.guide.intro.p3': 'Kies vooral iets dat bij jou past, waarin je vrij kunt bewegen en de hele dag en avond kunt meevieren.',
+    'dresscode.guide.intro.p1': 'Voor de dresscode hebben we gekozen voor cocktail attire. Met deze dresscode zoeken we de mooie balans tussen feestelijk en verzorgd. Zie het als een stijlvolle middenweg: eleganter dan casual, maar niet formeel als black tie.', 'dresscode.guide.intro.p3': 'Kies vooral iets dat bij jou past, waarin je vrij kunt bewegen en de hele dag en avond kunt meevieren.',
+    'dresscode.guide.intro.dancing': 'Vergeet je dansschoenen niet voor het feest ’s avonds!',
     'dresscode.guide.women.h': 'Voor dames', 'dresscode.guide.women.p1': 'Kies voor een feestelijke en elegante outfit. Een cocktailjurk is natuurlijk een uitstekende keuze, maar een stijlvolle jumpsuit of een chic broekpak past net zo goed binnen de dresscode.',
     'dresscode.guide.women.p2': 'Je mag best wat kleur, glans of opvallende accessoires dragen. Het draait om een verzorgde uitstraling die past bij een feestelijke bruiloft.',
     'dresscode.guide.women.short.h': 'Snelle check', 'dresscode.guide.women.short.1': 'Feestelijke jurk, jumpsuit of chic broekpak', 'dresscode.guide.women.short.2': 'Knie-, midi- of vergelijkbare lengte', 'dresscode.guide.women.short.3': 'Elegante schoenen zoals hakken, sandalen of nette ballerina\'s', 'dresscode.guide.women.short.4': 'Mooie accessoires en sieraden',
@@ -113,10 +125,22 @@ const translations = {
     'dresscode.guide.dos.women.dont.1': 'Vermijd heel casual kleding zoals denim of sportwear', 'dresscode.guide.dos.women.dont.2': 'Laat strandkleding en slippers thuis', 'dresscode.guide.dos.women.dont.3': 'Kies liever niet voor een te formele gala-look',
     'dresscode.guide.dos.men.do.1': 'Kies een pak of nette combinatie', 'dresscode.guide.dos.men.do.2': 'Draag nette schoenen', 'dresscode.guide.dos.men.do.3': 'Voeg gerust een persoonlijk detail toe', 'dresscode.guide.dos.men.do.4': 'Houd het geheel verzorgd en feestelijk',
     'dresscode.guide.dos.men.dont.1': 'Vermijd sneakers, slippers en sportkleding', 'dresscode.guide.dos.men.dont.2': 'Vermijd jeans en polo\'s', 'dresscode.guide.dos.men.dont.3': 'Ga niet voor een te casual look',
-    'dresscode.colors.label': 'Kleuradvies', 'dresscode.colors.h': 'Kleuradvies', 'dresscode.colors.intro': 'Deze suggesties gelden voor iedereen, welke outfit je ook kiest.', 'dresscode.colors.approved.h': 'Kleuren die we mooi vinden', 'dresscode.colors.approved.1': 'Poederblauw en zacht hemelsblauw', 'dresscode.colors.approved.2': 'Saliegroen en olijfgroen', 'dresscode.colors.approved.3': 'Blush en vergrijsd roze', 'dresscode.colors.approved.4': 'Lavendel en zacht lila', 'dresscode.colors.approved.5': 'Gedempt geel en warm terracotta', 'dresscode.colors.avoid.h': 'Kleuren die je beter kunt vermijden', 'dresscode.colors.avoid.1': 'Wit en bruidswit', 'dresscode.colors.avoid.2': 'Ivoor, crème en champagne', 'dresscode.colors.avoid.3': 'Bruidsmetallics zoals helder zilver', 'dresscode.colors.avoid.4': 'Neonkleuren die veel aandacht trekken', 'dresscode.colors.avoid.5': 'Felrood en helderrode tinten',
+    'dresscode.colors.label': 'Kleuradvies', 'dresscode.colors.h': 'Kleuradvies', 'dresscode.colors.intro': 'Deze suggesties gelden voor iedereen, welke outfit je ook kiest.', 'dresscode.colors.approved.h': 'Kleuren die we mooi vinden', 'dresscode.colors.approved.1': 'Poederblauw en zacht hemelsblauw', 'dresscode.colors.approved.2': 'Saliegroen en olijfgroen', 'dresscode.colors.approved.3': 'Blush en vergrijsd roze', 'dresscode.colors.approved.4': 'Lavendel en zacht lila', 'dresscode.colors.approved.5': 'Gedempt geel en warm terracotta', 'dresscode.colors.avoid.h': 'Kleuren die je beter kunt vermijden', 'dresscode.colors.avoid.1': 'Wit en bruidswit', 'dresscode.colors.avoid.2': 'Ivoor, crème en champagne', 'dresscode.colors.avoid.4': 'Neonkleuren die veel aandacht trekken', 'dresscode.colors.avoid.5': 'Felrood en helderrode tinten',
+    'dresscode.colors.approved.6': 'Leisteenblauw',
     'dresscode.colors.avoid.6': 'Zwart', 'dresscode.colors.avoid.7': 'Donkerblauw en marineblauw',
     'dresscode.selector.label': 'Bekijk dresscode voor', 'dresscode.selector.her': 'Haar', 'dresscode.selector.him': 'Hem',
-    'dresscode.image.women.alt': 'Voorbeeld cocktailoutfit voor dames', 'dresscode.image.women.caption': 'Afbeelding ter inspiratie.', 'dresscode.image.men.alt': 'Voorbeeld cocktailoutfit voor heren', 'dresscode.image.men.caption': 'Afbeelding ter inspiratie.',
+    'dresscode.image.women.gallery': 'Voorbeelden van cocktailoutfits voor dames',
+    'dresscode.image.women.lilac': 'Lila cocktailjurk met fijne bandjes',
+    'dresscode.image.women.blue': 'Lichtblauwe midi-jurk met bloemdetails',
+    'dresscode.image.women.olive': 'Olijfgroene jumpsuit met wijde pijpen',
+    'dresscode.image.women.blueSatin': 'Lichtblauwe satijnen jurk met dunne bandjes',
+    'dresscode.image.men.gallery': 'Voorbeelden van cocktailoutfits voor heren',
+    'dresscode.image.men.grey': 'Lichtgrijs pak met een lichtblauw overhemd',
+    'dresscode.image.men.tan': 'Zandkleurig pak met een wit overhemd',
+    'dresscode.image.men.sage': 'Saliegroen pak met een wit overhemd',
+    'dresscode.image.men.brown': 'Bruin pak met een licht overhemd',
+    'dresscode.image.men.original': 'Twee heren in een blauw en een zandkleurig pak',
+    'dresscode.image.women.caption': 'Afbeelding ter inspiratie.', 'dresscode.image.men.alt': 'Voorbeeld cocktailoutfit voor heren', 'dresscode.image.men.caption': 'Afbeelding ter inspiratie.',
     'dresscode.placeholder.women.label': 'Voorbeeldafbeelding dames outfit', 'dresscode.placeholder.men.label': 'Voorbeeldafbeelding heren outfit', 'dresscode.placeholder.dev': 'Placeholder: hier kun je later een eigen afbeelding of component inladen.',
     // Gifts
     'gifts.label': 'Cadeaus', 'gifts.h2': 'Cadeaus',
@@ -129,8 +153,8 @@ const translations = {
     'ceremony.lead': 'Onze ceremoniemeesters begeleiden de dag en beantwoorden praktische vragen.',
     'ceremony.contact_note_intro': 'De contactgegevens van Bas en Suzan hebben we met de uitnodiging gedeeld. Heb je ze nog een keer nodig?',
     'ceremony.contact_note_followup': 'Laat het Mariëlle of Jérémy gerust weten, dan delen we ze graag opnieuw.',
-    'ceremony.bas.photo': 'Foto van Bas',
-    'ceremony.suzan.photo': 'Foto van Suzan',
+    'ceremony.bas.photo': 'Foto van Bas van Dam',
+    'ceremony.suzan.photo': 'Foto van Suzan van Hooijdonk',
     // Footer
     'footer.thanks': 'Dank je wel dat je dit met ons viert.',
     'footer.nav.home': 'Home', 'footer.nav.rsvp': 'RSVP',
@@ -167,15 +191,25 @@ const translations = {
     'journey.label': 'Our Journey', 'journey.h2': 'Our Journey to Kerlingarfj\u00f6ll',
     'journey.intro': 'Every adventure brought us a little closer to this day.',
     'journey.item1.title': 'First Meeting', 'journey.item2.title': 'First Date',
+    'journey.item1.date': '18 November 2019', 'journey.item2.date': '4 December 2019',
+    'journey.item3.date': '4 January 2020', 'journey.item5.date': '26 September 2023',
+    'journey.perspective.jeremy': 'Jérémy’s perspective', 'journey.perspective.marielle': 'Mariëlle’s perspective',
+    'journey.item1.jeremy': 'Story coming soon.', 'journey.item1.marielle': 'Story coming soon.',
+    'journey.item2.jeremy': 'Story coming soon.', 'journey.item2.marielle': 'Story coming soon.',
+    'journey.item6.jeremy': 'Story coming soon.', 'journey.item6.marielle': 'Story coming soon.',
     'journey.item3.title': 'Falling in Love', 'journey.item4.title': 'First Big Adventure',
     'journey.item5.title': 'Building a Life Together', 'journey.item6.title': 'Iceland Adventure',
+    'journey.item6.date': '12 September 2025',
     'journey.item7.title': 'Kerlingarfj\u00f6ll', 'journey.item7.label': 'The Proposal', 'journey.item7.date': '15 September 2025',
     'journey.item7.text': "High in the mountains of Kerlingarfj\u00f6ll, surrounded by Iceland\u2019s breathtaking landscape, our next chapter began.",
-    'journey.item8.title': 'Engagement', 'journey.item9.title': 'Wedding Day',
+    'journey.item9.title': 'Wedding Day',
     'journey.item9.text': 'We cannot wait to celebrate this next chapter with our family and friends.',
     'journey.continues': 'The journey continues\u2026', 'journey.btn': 'Read the Proposal Story',
     'proposal.label': 'The Proposal', 'proposal.h2': 'The Proposal at Kerlingarfj\u00f6ll',
+    'proposal.pronunciation.play': 'Hear it in Icelandic', 'proposal.pronunciation.error': 'The pronunciation could not be played.',
     'proposal.h3_journey': 'The Journey There', 'proposal.h3_moment': 'The Moment', 'proposal.h3_answer': 'The Answer',
+    'proposal.moment.jeremy': 'Story coming soon.', 'proposal.moment.marielle': 'Story coming soon.',
+    'proposal.perspective.jeremy': 'Story coming soon.', 'proposal.perspective.marielle': 'Story coming soon.',
     'proposal.location_caption': 'Kerlingarfjöll, Iceland · 64°38\'41.8"N 19°17\'14.9"W',
     'wind.label': 'A little Icelandic wind', 'wind.h2': 'Call up the wind',
     'wind.lead.instruction': 'Blow into your microphone and make the wind rise.',
@@ -184,6 +218,7 @@ const translations = {
     'wind.status_ready': 'Ready for a fresh breeze?', 'wind.status_listening': 'We are listening. Give us your best gust!',
     'wind.status_success': 'Wind strength reached. Look what happens!', 'wind.status_unavailable': 'The microphone is unavailable. Call up the wind with the button.',
     'wedding.label': 'The Big Day', 'wedding.h2': 'The Wedding Day',
+    'wedding.petals.hide': 'Hide petals', 'wedding.petals.show': 'Show petals',
     'wedding.date': 'Wednesday, 26 May 2027',
     'wedding.arr.time': '14:30', 'wedding.arr.desc': 'Guest Arrival & Welcome', 'wedding.arr.note': 'Take your time arriving and greeting one another.',
     'wedding.cer.time': '15:00', 'wedding.cer.desc': 'Wedding Ceremony', 'wedding.cer.note': 'Our moment to say yes.',
@@ -225,7 +260,8 @@ const translations = {
     'dresscode.lead.description': 'Polished and festive, right between casual and formal.',
     'dresscode.style.h': 'Style', 'dresscode.style.text': 'Choose a polished midi, tea-length or knee-length dress, a chic suit, or a tailored jumpsuit.', 'dresscode.colours.h': 'Colour and fabric', 'dresscode.colours.text': 'Summer colours and lightweight fabrics are welcome. Polished shoes and thoughtful finishing touches are perfect for the occasion.', 'dresscode.practical.h': 'Practical Notes',
     'dresscode.guide.link': 'View the dress code guide', 'dresscode.back': 'Back to site', 'dresscode.guide.label': 'Dress Code', 'dresscode.guide.title': 'Dress Code', 'dresscode.guide.theme': 'Dress code: Cocktail Attire', 'dresscode.guide.h1': 'Dress code: Cocktail Attire', 'dresscode.guide.lead': 'We are so happy to celebrate with you. Here is a small guideline so everyone feels comfortable and in tune with the day.', 'dresscode.guide.intro.h': 'A gentle guideline for our day',
-    'dresscode.guide.intro.p1': 'For the dress code, we have chosen cocktail attire. With this dress code, we are looking for a lovely balance between festive and polished. An outfit with a little something extra is welcome, as long as you feel comfortable in it.', 'dresscode.guide.intro.p2': 'Think of it as a stylish middle ground: dressier than casual, but not as formal as black tie.', 'dresscode.guide.intro.p3': 'Choose something that feels like you, lets you move freely, and carries you through the whole day and evening.',
+    'dresscode.guide.intro.p1': 'For the dress code, we have chosen cocktail attire. With this dress code, we are looking for a lovely balance between festive and polished. Think of it as a stylish middle ground: dressier than casual, but not as formal as black tie.', 'dresscode.guide.intro.p3': 'Choose something that feels like you, lets you move freely, and carries you through the whole day and evening.',
+    'dresscode.guide.intro.dancing': 'Don’t forget your dancing shoes for the evening party!',
     'dresscode.guide.women.h': 'For women', 'dresscode.guide.women.p1': 'Choose a festive and elegant outfit. A cocktail dress is of course an excellent choice, but a stylish jumpsuit or chic trouser suit fits the dress code just as well.',
     'dresscode.guide.women.p2': 'Feel free to wear some colour, shine, or eye-catching accessories. The aim is a polished look that suits a festive wedding.',
     'dresscode.guide.women.short.h': 'Quick check', 'dresscode.guide.women.short.1': 'Festive dress, jumpsuit, or chic trouser suit', 'dresscode.guide.women.short.2': 'Knee-length, midi, or a similar length', 'dresscode.guide.women.short.3': 'Elegant shoes such as heels, sandals, or neat ballet flats', 'dresscode.guide.women.short.4': 'Beautiful accessories and jewellery',
@@ -237,10 +273,22 @@ const translations = {
     'dresscode.guide.dos.women.dont.1': 'Avoid very casual pieces like denim or sportswear', 'dresscode.guide.dos.women.dont.2': 'Leave beachwear and flip-flops at home', 'dresscode.guide.dos.women.dont.3': 'Prefer not to go for a very formal gala look',
     'dresscode.guide.dos.men.do.1': 'Choose a suit or polished combination', 'dresscode.guide.dos.men.do.2': 'Wear neat shoes', 'dresscode.guide.dos.men.do.3': 'Feel free to add a personal detail', 'dresscode.guide.dos.men.do.4': 'Keep the overall look polished and festive',
     'dresscode.guide.dos.men.dont.1': 'Avoid sneakers, flip-flops, and sportswear', 'dresscode.guide.dos.men.dont.2': 'Avoid jeans and polos', 'dresscode.guide.dos.men.dont.3': 'Try not to go too casual',
-    'dresscode.colors.label': 'Colour guide', 'dresscode.colors.h': 'Colour guide', 'dresscode.colors.intro': 'These suggestions apply to every guest, whatever you choose to wear.', 'dresscode.colors.approved.h': 'Colours we love', 'dresscode.colors.approved.1': 'Dusty blue and soft sky blue', 'dresscode.colors.approved.2': 'Sage and olive green', 'dresscode.colors.approved.3': 'Blush and dusty rose', 'dresscode.colors.approved.4': 'Lavender and soft lilac', 'dresscode.colors.approved.5': 'Muted yellow and warm terracotta', 'dresscode.colors.avoid.h': 'Colours to leave for the couple', 'dresscode.colors.avoid.1': 'White and bridal white', 'dresscode.colors.avoid.2': 'Ivory, cream, and champagne', 'dresscode.colors.avoid.3': 'Bridal metallics such as bright silver', 'dresscode.colors.avoid.4': 'Neon shades that draw focus', 'dresscode.colors.avoid.5': 'Bright red and vivid crimson',
+    'dresscode.colors.label': 'Colour guide', 'dresscode.colors.h': 'Colour guide', 'dresscode.colors.intro': 'These suggestions apply to every guest, whatever you choose to wear.', 'dresscode.colors.approved.h': 'Colours we love', 'dresscode.colors.approved.1': 'Dusty blue and soft sky blue', 'dresscode.colors.approved.2': 'Sage and olive green', 'dresscode.colors.approved.3': 'Blush and dusty rose', 'dresscode.colors.approved.4': 'Lavender and soft lilac', 'dresscode.colors.approved.5': 'Muted yellow and warm terracotta', 'dresscode.colors.avoid.h': 'Colours we suggest avoiding', 'dresscode.colors.avoid.1': 'White and bridal white', 'dresscode.colors.avoid.2': 'Ivory, cream, and champagne', 'dresscode.colors.avoid.4': 'Neon shades that draw focus', 'dresscode.colors.avoid.5': 'Bright red and vivid crimson',
+    'dresscode.colors.approved.6': 'Slate blue',
     'dresscode.colors.avoid.6': 'Black', 'dresscode.colors.avoid.7': 'Dark blue and navy blue',
     'dresscode.selector.label': 'View dress code for', 'dresscode.selector.her': 'Her', 'dresscode.selector.him': 'Him',
-    'dresscode.image.women.alt': 'Example cocktail outfit for her', 'dresscode.image.women.caption': 'Image for inspiration.', 'dresscode.image.men.alt': 'Example cocktail outfit for him', 'dresscode.image.men.caption': 'Image for inspiration.',
+    'dresscode.image.women.gallery': 'Women’s cocktail attire inspiration',
+    'dresscode.image.women.lilac': 'Lilac cocktail dress with thin straps',
+    'dresscode.image.women.blue': 'Light blue midi dress with floral details',
+    'dresscode.image.women.olive': 'Olive green wide-leg jumpsuit',
+    'dresscode.image.women.blueSatin': 'Light blue satin dress with thin straps',
+    'dresscode.image.men.gallery': 'Men’s cocktail attire inspiration',
+    'dresscode.image.men.grey': 'Light grey suit with a light blue shirt',
+    'dresscode.image.men.tan': 'Tan suit with a white shirt',
+    'dresscode.image.men.sage': 'Sage green suit with a white shirt',
+    'dresscode.image.men.brown': 'Brown suit with a light-coloured shirt',
+    'dresscode.image.men.original': 'Two men wearing blue and sand-coloured suits',
+    'dresscode.image.women.caption': 'Image for inspiration.', 'dresscode.image.men.alt': 'Example cocktail outfit for him', 'dresscode.image.men.caption': 'Image for inspiration.',
     'dresscode.placeholder.women.label': 'Example image placeholder: women\'s outfit', 'dresscode.placeholder.men.label': 'Example image placeholder: men\'s outfit', 'dresscode.placeholder.dev': 'Placeholder: you can load your own image or component here later.',
     'gifts.label': 'Gifts', 'gifts.h2': 'Gifts',
     'gifts.lead': 'Your presence is the greatest gift. If you would still like to give something.',
@@ -251,8 +299,8 @@ const translations = {
     'ceremony.lead': 'Our ceremony masters will help guide the day and answer practical questions.',
     'ceremony.contact_note_intro': 'We shared Bas and Suzan’s contact details with the invitation. Need them again?',
     'ceremony.contact_note_followup': 'Just ask Mariëlle or Jérémy and we’ll be happy to share them with you.',
-    'ceremony.bas.photo': 'Photo of Bas',
-    'ceremony.suzan.photo': 'Photo of Suzan',
+    'ceremony.bas.photo': 'Photo of Bas van Dam',
+    'ceremony.suzan.photo': 'Photo of Suzan van Hooijdonk',
     'footer.thanks': 'Thank you for celebrating with us.',
     'footer.nav.home': 'Home', 'footer.nav.rsvp': 'RSVP',
     'footer.backtop': 'Back to top \u2191',
@@ -288,15 +336,25 @@ const translations = {
     'journey.label': 'Notre Voyage', 'journey.h2': 'Notre voyage vers Kerlingarfj\u00f6ll',
     'journey.intro': 'Chaque aventure nous a rapproch\u00e9s un peu plus de ce jour.',
     'journey.item1.title': 'Premi\u00e8re rencontre', 'journey.item2.title': 'Premier rendez-vous',
+    'journey.item1.date': '18 novembre 2019', 'journey.item2.date': '4 décembre 2019',
+    'journey.item3.date': '4 janvier 2020', 'journey.item5.date': '26 septembre 2023',
+    'journey.perspective.jeremy': 'Le regard de Jérémy', 'journey.perspective.marielle': 'Le regard de Mariëlle',
+    'journey.item1.jeremy': 'Récit à venir.', 'journey.item1.marielle': 'Récit à venir.',
+    'journey.item2.jeremy': 'Récit à venir.', 'journey.item2.marielle': 'Récit à venir.',
+    'journey.item6.jeremy': 'Récit à venir.', 'journey.item6.marielle': 'Récit à venir.',
     'journey.item3.title': 'Tomber amoureux', 'journey.item4.title': 'Premi\u00e8re grande aventure',
     'journey.item5.title': 'Construire une vie ensemble', 'journey.item6.title': 'Aventure en Islande',
+    'journey.item6.date': '12 septembre 2025',
     'journey.item7.title': 'Kerlingarfj\u00f6ll', 'journey.item7.label': 'La Demande', 'journey.item7.date': '15 septembre 2025',
     'journey.item7.text': "Haut dans les montagnes de Kerlingarfj\u00f6ll, entour\u00e9s du paysage \u00e0 couper le souffle de l\u2019Islande, notre prochain chapitre a commenc\u00e9.",
-    'journey.item8.title': 'Fian\u00e7ailles', 'journey.item9.title': 'Jour du mariage',
+    'journey.item9.title': 'Jour du mariage',
     'journey.item9.text': 'Nous avons h\u00e2te de c\u00e9l\u00e9brer ce prochain chapitre avec notre famille et nos amis.',
     'journey.continues': 'Le voyage continue\u2026', 'journey.btn': "Lire l\u2019histoire de la demande",
     'proposal.label': 'La Demande', 'proposal.h2': 'La demande \u00e0 Kerlingarfj\u00f6ll',
+    'proposal.pronunciation.play': 'Écouter en islandais', 'proposal.pronunciation.error': 'Impossible de lire la prononciation.',
     'proposal.h3_journey': 'Le voyage l\u00e0-bas', 'proposal.h3_moment': 'Le moment', 'proposal.h3_answer': 'La r\u00e9ponse',
+    'proposal.moment.jeremy': 'Récit à venir.', 'proposal.moment.marielle': 'Récit à venir.',
+    'proposal.perspective.jeremy': 'Récit à venir.', 'proposal.perspective.marielle': 'Récit à venir.',
     'proposal.location_caption': 'Kerlingarfjöll, Islande · 64°38\'41.8"N 19°17\'14.9"W',
     'wind.label': 'Un peu de vent islandais', 'wind.h2': 'Appelez le vent',
     'wind.lead.instruction': 'Soufflez dans votre microphone et faites monter le vent.',
@@ -305,6 +363,7 @@ const translations = {
     'wind.status_ready': 'Prêt pour une brise fraîche ?', 'wind.status_listening': 'Nous écoutons. Soufflez !',
     'wind.status_success': 'Force du vent atteinte. Regardez ce qui se passe !', 'wind.status_unavailable': 'Le microphone est indisponible. Appelez le vent avec le bouton.',
     'wedding.label': 'Le Grand Jour', 'wedding.h2': 'Le Mariage',
+    'wedding.petals.hide': 'Masquer les pétales', 'wedding.petals.show': 'Afficher les pétales',
     'wedding.date': 'Mercredi, 26 mai 2027',
     'wedding.arr.time': '14:30', 'wedding.arr.desc': 'Accueil des invit\u00e9s', 'wedding.arr.note': 'Prenez le temps d’arriver tranquillement et de vous saluer.',
     'wedding.cer.time': '15:00', 'wedding.cer.desc': 'C\u00e9r\u00e9monie de mariage', 'wedding.cer.note': 'Notre moment pour nous dire oui.',
@@ -332,7 +391,8 @@ const translations = {
     'dresscode.lead.description': 'Élégante et festive, entre décontracté et formel.',
     'dresscode.style.h': 'Style', 'dresscode.style.text': 'Choisissez une robe midi, longueur thé ou au genou, un costume chic ou une combinaison élégante.', 'dresscode.colours.h': 'Couleur et matière', 'dresscode.colours.text': 'Les couleurs estivales et les matières légères sont les bienvenues. Des chaussures élégantes et une finition soignée conviennent parfaitement.', 'dresscode.practical.h': 'Conseils pratiques',
     'dresscode.guide.link': 'Voir le guide vestimentaire', 'dresscode.back': 'Retour au site', 'dresscode.guide.label': 'Code vestimentaire', 'dresscode.guide.title': 'Code vestimentaire', 'dresscode.guide.theme': 'Code vestimentaire : tenue cocktail', 'dresscode.guide.h1': 'Dress code : Cocktail Attire', 'dresscode.guide.lead': 'Nous sommes ravis de celebrer avec vous. Voici un petit guide pour que chacun se sente a l\'aise et en harmonie avec la journee.', 'dresscode.guide.intro.h': 'Un guide simple pour notre journee',
-    'dresscode.guide.intro.p1': 'Pour le code vestimentaire, nous avons choisi la tenue cocktail. Avec ce code vestimentaire, nous cherchons un bel équilibre entre élégance et esprit festif. Une tenue avec un petit quelque chose en plus est la bienvenue, si vous vous y sentez à l’aise.', 'dresscode.guide.intro.p2': 'Pensez à un juste milieu élégant : plus habillé que casual, sans aller jusqu’au black tie.', 'dresscode.guide.intro.p3': 'Choisissez surtout une tenue qui vous ressemble, dans laquelle vous pouvez bouger librement et profiter de toute la journée et de la soirée.',
+    'dresscode.guide.intro.p1': 'Pour le code vestimentaire, nous avons choisi la tenue cocktail. Avec ce code vestimentaire, nous cherchons un bel équilibre entre élégance et esprit festif. Pensez à un juste milieu élégant : plus habillé que casual, sans aller jusqu’au black tie.', 'dresscode.guide.intro.p3': 'Choisissez surtout une tenue qui vous ressemble, dans laquelle vous pouvez bouger librement et profiter de toute la journée et de la soirée.',
+    'dresscode.guide.intro.dancing': 'N’oubliez pas vos chaussures de danse pour la soirée !',
     'dresscode.guide.women.h': 'Pour les femmes', 'dresscode.guide.women.p1': 'Choisissez une tenue festive et élégante. Une robe cocktail est bien sûr un excellent choix, mais une combinaison élégante ou un chic tailleur pantalon convient tout aussi bien au code vestimentaire.',
     'dresscode.guide.women.p2': 'N’hésitez pas à porter de la couleur, une touche de brillance ou des accessoires qui attirent le regard. L’idée est d’avoir une tenue soignée, à la hauteur d’un mariage festif.',
     'dresscode.guide.women.short.h': 'Vérification rapide', 'dresscode.guide.women.short.1': 'Robe festive, combinaison ou chic tailleur pantalon', 'dresscode.guide.women.short.2': 'Longueur au genou, midi ou similaire', 'dresscode.guide.women.short.3': 'Chaussures élégantes comme des talons, des sandales ou des ballerines soignées', 'dresscode.guide.women.short.4': 'De beaux accessoires et bijoux',
@@ -344,10 +404,22 @@ const translations = {
     'dresscode.guide.dos.women.dont.1': 'Evitez les pieces tres casual comme le denim ou le sportswear', 'dresscode.guide.dos.women.dont.2': 'Laissez les tenues de plage et les tongs a la maison', 'dresscode.guide.dos.women.dont.3': 'Evitez un look trop gala ou trop formel',
     'dresscode.guide.dos.men.do.1': 'Choisissez un costume ou une combinaison habillee', 'dresscode.guide.dos.men.do.2': 'Portez des chaussures soignees', 'dresscode.guide.dos.men.do.3': 'Ajoutez volontiers un detail personnel', 'dresscode.guide.dos.men.do.4': 'Gardez un ensemble soigne et festif',
     'dresscode.guide.dos.men.dont.1': 'Evitez baskets, tongs et tenues sportives', 'dresscode.guide.dos.men.dont.2': 'Evitez jeans et polos', 'dresscode.guide.dos.men.dont.3': 'Evitez une tenue trop decontractee',
-    'dresscode.colors.label': 'Guide des couleurs', 'dresscode.colors.h': 'Guide des couleurs', 'dresscode.colors.intro': 'Ces suggestions s’appliquent à tous les invités, quelle que soit la tenue choisie.', 'dresscode.colors.approved.h': 'Les couleurs que nous aimons', 'dresscode.colors.approved.1': 'Bleu poudré et bleu ciel doux', 'dresscode.colors.approved.2': 'Vert sauge et vert olive', 'dresscode.colors.approved.3': 'Rose poudré et vieux rose', 'dresscode.colors.approved.4': 'Lavande et lilas doux', 'dresscode.colors.approved.5': 'Jaune doux et terracotta chaleureux', 'dresscode.colors.avoid.h': 'Les couleurs à éviter', 'dresscode.colors.avoid.1': 'Blanc et blanc de mariée', 'dresscode.colors.avoid.2': 'Ivoire, crème et champagne', 'dresscode.colors.avoid.3': 'Les tons métallisés très nuptiaux, comme l’argent vif', 'dresscode.colors.avoid.4': 'Les couleurs fluo qui attirent beaucoup l’attention', 'dresscode.colors.avoid.5': 'Rouge vif et cramoisi éclatant',
+    'dresscode.colors.label': 'Guide des couleurs', 'dresscode.colors.h': 'Guide des couleurs', 'dresscode.colors.intro': 'Ces suggestions s’appliquent à tous les invités, quelle que soit la tenue choisie.', 'dresscode.colors.approved.h': 'Les couleurs que nous aimons', 'dresscode.colors.approved.1': 'Bleu poudré et bleu ciel doux', 'dresscode.colors.approved.2': 'Vert sauge et vert olive', 'dresscode.colors.approved.3': 'Rose poudré et vieux rose', 'dresscode.colors.approved.4': 'Lavande et lilas doux', 'dresscode.colors.approved.5': 'Jaune doux et terracotta chaleureux', 'dresscode.colors.avoid.h': 'Les couleurs qu’il vaut mieux éviter', 'dresscode.colors.avoid.1': 'Blanc et blanc de mariée', 'dresscode.colors.avoid.2': 'Ivoire, crème et champagne', 'dresscode.colors.avoid.4': 'Les couleurs fluo qui attirent beaucoup l’attention', 'dresscode.colors.avoid.5': 'Rouge vif et cramoisi éclatant',
+    'dresscode.colors.approved.6': 'Bleu ardoise',
     'dresscode.colors.avoid.6': 'Noir', 'dresscode.colors.avoid.7': 'Bleu foncé et bleu marine',
     'dresscode.selector.label': 'Voir la tenue pour', 'dresscode.selector.her': 'Elle', 'dresscode.selector.him': 'Lui',
-    'dresscode.image.women.alt': 'Exemple de tenue cocktail pour femme', 'dresscode.image.women.caption': 'Image pour vous inspirer.', 'dresscode.image.men.alt': 'Exemple de tenue cocktail pour homme', 'dresscode.image.men.caption': 'Image pour vous inspirer.',
+    'dresscode.image.women.gallery': 'Idées de tenues cocktail pour femmes',
+    'dresscode.image.women.lilac': 'Robe cocktail lilas à fines bretelles',
+    'dresscode.image.women.blue': 'Robe midi bleu clair avec des détails floraux',
+    'dresscode.image.women.olive': 'Combinaison vert olive à jambes larges',
+    'dresscode.image.women.blueSatin': 'Robe en satin bleu clair à fines bretelles',
+    'dresscode.image.men.gallery': 'Idées de tenues cocktail pour hommes',
+    'dresscode.image.men.grey': 'Costume gris clair avec une chemise bleu clair',
+    'dresscode.image.men.tan': 'Costume couleur sable avec une chemise blanche',
+    'dresscode.image.men.sage': 'Costume vert sauge avec une chemise blanche',
+    'dresscode.image.men.brown': 'Costume marron avec une chemise claire',
+    'dresscode.image.men.original': 'Deux hommes en costume, l’un en bleu et l’autre en beige sable',
+    'dresscode.image.women.caption': 'Image pour vous inspirer.', 'dresscode.image.men.alt': 'Exemple de tenue cocktail pour homme', 'dresscode.image.men.caption': 'Image pour vous inspirer.',
     'dresscode.placeholder.women.label': 'Emplacement image exemple : tenue femme', 'dresscode.placeholder.men.label': 'Emplacement image exemple : tenue homme', 'dresscode.placeholder.dev': 'Placeholder : vous pourrez charger ici votre propre image ou composant plus tard.',
     'gifts.label': 'Cadeaux', 'gifts.h2': 'Cadeaux',
     'gifts.lead': 'Votre présence est le plus beau des cadeaux. Si vous souhaitez tout de même nous offrir quelque chose.',
@@ -358,8 +430,8 @@ const translations = {
     'ceremony.lead': 'Nos ma\u00eetres de c\u00e9r\u00e9monie guideront la journ\u00e9e et r\u00e9pondront aux questions pratiques.',
     'ceremony.contact_note_intro': 'Les coordonnées de Bas et Suzan ont été partagées avec l’invitation. Vous en avez à nouveau besoin ?',
     'ceremony.contact_note_followup': 'Demandez simplement à Mariëlle ou à Jérémy, nous vous les redonnerons avec plaisir.',
-    'ceremony.bas.photo': 'Photo de Bas',
-    'ceremony.suzan.photo': 'Photo de Suzan',
+    'ceremony.bas.photo': 'Photo de Bas van Dam',
+    'ceremony.suzan.photo': 'Photo de Suzan van Hooijdonk',
     'location.description': 'Une maison de campagne chaleureuse avec des salles classiques et un magnifique parc dans l\u2019Utrechtse Heuvelrug.',
     'location.travel.text': 'Rendez-vous \u00e0 la gare de Driebergen-Zeist. De l\u00e0, marchez ou prenez le bus. V\u00e9rifiez l\u2019itin\u00e9raire actuel avant votre d\u00e9part.',
     'location.parking.text': 'Le parking se trouve près du lieu, juste au coin de la rue. De là, une entrée séparée mène à Buitenplaats Sparrendaal.',
@@ -666,6 +738,37 @@ const initTimelineVideo = () => {
   observer.observe(video);
 };
 
+const initWeddingPetals = () => {
+  const section = document.getElementById('wedding-day');
+  const field = section?.querySelector('[data-wedding-petals]');
+  if (!field || !('IntersectionObserver' in window)) return;
+
+  const petalCount = 16;
+  const petals = document.createDocumentFragment();
+  for (let index = 0; index < petalCount; index++) {
+    const petal = document.createElement('span');
+    const duration = 32 + (index % 5) * 3;
+    // Stagger the horizontal order so nearby petals fall in different lanes.
+    const lane = (index * 7) % petalCount;
+    petal.className = 'wedding-petal';
+    petal.style.setProperty('--petal-position', `${4 + (92 * lane) / (petalCount - 1)}%`);
+    petal.style.setProperty('--petal-size', `${0.35 + (index % 4) * 0.11}rem`);
+    petal.style.setProperty('--petal-duration', `${duration}s`);
+    petal.style.setProperty('--petal-delay', `${-duration * (index + 0.5) / petalCount}s`);
+    petals.append(petal);
+  }
+  field.append(petals);
+
+  let inView = false;
+  const update = () => section.toggleAttribute('data-petals-in-view', inView && !document.hidden);
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    update();
+  });
+  observer.observe(section);
+  document.addEventListener('visibilitychange', update);
+};
+
 const initSite = () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -804,6 +907,7 @@ const initSite = () => {
   initPersonalInvitation();
   initStoryHearts();
   initTimelineVideo();
+  initWeddingPetals();
   initCountdown();
   initTimelineReveal();
   initCopyrightYear();

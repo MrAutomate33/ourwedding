@@ -313,6 +313,25 @@
   outline-offset: 2px;
 }
 
+.dresscode-carousel .proposal-carousel-card {
+  width: min(calc(100% - 0.75rem), 20rem);
+}
+
+.dresscode-carousel .proposal-carousel-frame {
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
+
+.dresscode-carousel .proposal-carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dresscode-carousel .proposal-carousel-controls {
+  flex-wrap: wrap;
+}
+
 #location .location-card {
   display: flex;
   flex-direction: column;

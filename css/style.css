@@ -657,6 +657,43 @@ section {
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
+.timeline-perspectives {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  text-align: left;
+}
+.timeline-perspective {
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border-left: 3px solid var(--clr-lichen);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: color-mix(in srgb, var(--clr-sky) 91%, var(--clr-lichen));
+  color: var(--site-text);
+}
+.timeline-perspective--marielle {
+  border-color: var(--clr-heart);
+  background: color-mix(in srgb, var(--clr-sky) 93%, var(--clr-heart));
+}
+.timeline-perspective-label {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.timeline-perspective p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.timeline-item.featured .timeline-perspective {
+  border-color: var(--clr-moss);
+  background: rgb(from var(--clr-sky) r g b / 0.08);
+  color: var(--site-on-dark);
+}
+.timeline-item.featured .timeline-perspective--marielle {
+  border-color: var(--clr-gold);
+}
 
 /* Featured milestone: Kerlingarfjöll */
 .timeline-item.featured .timeline-card {
@@ -735,6 +772,9 @@ section {
 
 /* Desktop: alternating left/right layout using a central line */
 @media (min-width: 992px) {
+  .timeline-perspectives {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .timeline::before,
   .timeline-progress {
     left: 50%;
@@ -790,7 +830,7 @@ section {
 
 #wedding-day {
   overflow: hidden;
-  background: linear-gradient(165deg, color-mix(in srgb, var(--clr-sky) 94%, var(--clr-gold)) 0%, var(--clr-sky) 48%, color-mix(in srgb, var(--clr-sky) 96%, var(--clr-moss)) 100%);
+  background-image: linear-gradient(165deg, color-mix(in srgb, var(--clr-sky) 94%, var(--clr-gold)) 0%, var(--clr-sky) 48%, color-mix(in srgb, var(--clr-sky) 96%, var(--clr-moss)) 100%);
 }
 #wedding-day::before,
 #wedding-day::after {
@@ -816,6 +856,56 @@ section {
   position: relative;
   z-index: 1;
 }
+
+.wedding-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.wedding-petal {
+  position: absolute;
+  top: -1rem;
+  inset-inline-start: var(--petal-position);
+  width: var(--petal-size);
+  aspect-ratio: 0.72;
+  border-radius: 78% 40% 68% 35%;
+  opacity: 0.7;
+  background: linear-gradient(145deg, #fff8e8, color-mix(in srgb, #fff8e8 65%, var(--clr-gold)));
+  animation: wedding-petal-drift var(--petal-duration) var(--petal-delay) linear infinite paused;
+}
+
+.wedding-petal:nth-child(4n + 1),
+.wedding-petal:nth-child(4n + 2) {
+  background: linear-gradient(145deg, color-mix(in srgb, #fff8e8 60%, var(--clr-heart)), color-mix(in srgb, #fff8e8 42%, var(--clr-heart)));
+}
+
+#wedding-day[data-petals-in-view]:not([data-petals-off]) .wedding-petals {
+  visibility: visible;
+}
+
+#wedding-day[data-petals-in-view]:not([data-petals-off]) .wedding-petal {
+  animation-play-state: running;
+}
+
+@keyframes wedding-petal-drift {
+  0% { transform: translate3d(0, -1rem, 0) rotate(-25deg); }
+  25% { transform: translate3d(0.35rem, 25cqh, 0) rotate(35deg); }
+  50% { transform: translate3d(-0.35rem, 50cqh, 0) rotate(95deg); }
+  75% { transform: translate3d(0.35rem, 75cqh, 0) rotate(155deg); }
+  100% { transform: translate3d(0, calc(100cqh + 2rem), 0) rotate(215deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-petals,
+  .wedding-petals-control {
+    display: none;
+  }
+}
 /* --------------------------------------------------------------------------
    13. Wedding day schedule
    -------------------------------------------------------------------------- */
@@ -824,6 +914,19 @@ section {
   gap: 1.25rem;
   padding: 1rem 0;
   border-bottom: 1px solid rgb(from var(--clr-slate) r g b / 0.2);
+}
+#wedding-day .schedule-item {
+  --schedule-edge-fade: clamp(0.75rem, 4vw, 3rem);
+  background-image: linear-gradient(to right,
+    transparent,
+    rgb(from var(--clr-sky) r g b / 0.82) var(--schedule-edge-fade),
+    rgb(from var(--clr-sky) r g b / 0.82) calc(100% - var(--schedule-edge-fade)),
+    transparent);
+  border-image: linear-gradient(to right,
+    transparent,
+    rgb(from var(--clr-slate) r g b / 0.18) var(--schedule-edge-fade),
+    rgb(from var(--clr-slate) r g b / 0.18) calc(100% - var(--schedule-edge-fade)),
+    transparent) 1;
 }
 .schedule-item:last-child {
   border-bottom: none;
@@ -1159,7 +1262,10 @@ section {
   margin-bottom: 0.8rem;
   line-height: 1.6;
 }
-.dresscode-shortlist,
+.dresscode-shortlist {
+  margin-block-start: 3rem;
+  margin-inline: 1px;
+}
 .dresscode-list-card {
   height: 100%;
   padding: 1.5rem;
@@ -1276,9 +1382,9 @@ section {
 .dresscode-swatch-blush { background: var(--swatch-blush); }
 .dresscode-swatch-lavender { background: var(--swatch-lavender); }
 .dresscode-swatch-yellow { background: var(--swatch-yellow); }
+.dresscode-swatch-slate { background: var(--clr-slate); }
 .dresscode-swatch-white { background: var(--swatch-white); }
 .dresscode-swatch-ivory { background: var(--swatch-ivory); }
-.dresscode-swatch-metallic { background: var(--swatch-metallic); }
 .dresscode-swatch-neon { background: var(--swatch-neon); }
 .dresscode-swatch-red { background: var(--swatch-red); }
 .dresscode-swatch-black { background: var(--swatch-black); }
@@ -1329,7 +1435,6 @@ section {
     flex: 0 0 auto;
   }
   .dresscode-guide-section,
-  .dresscode-shortlist,
   .dresscode-list-card {
     padding: 1.2rem;
   }
@@ -1382,7 +1487,7 @@ section {
   color: var(--clr-rock);
   height: 100%;
 }
-.dress-code-card,
+.dress-code-card:not(.location-card, .dress-code-card--static),
 .gift-card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -1411,7 +1516,7 @@ section {
 .ceremony-master-card a {
   color: var(--clr-rock);
 }
-.dress-code-card:hover,
+.dress-code-card:not(.location-card, .dress-code-card--static):hover,
 .gift-card:hover {
   transform: translateY(-4px);
   border-color: var(--clr-gold);

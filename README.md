@@ -36,18 +36,47 @@ Section content and decorative gift rain stay below the fixed navigation.
 Menus and the mobile drawer retain their separate overlay layers.
 
 Headings use Playfair Display; body text and Fluent controls use Inter. Proposal
-photos use the Fluent Carousel with five-second autoplay, manual controls and
-hover/focus pauses. Reduced-motion preferences disable automatic playback.
-Portrait slides show neighboring photo previews. Schedule annotations use
+photos use the Fluent Carousel with five-second looping autoplay and manual controls.
+Each viewport entry resets to the first photo; playback pauses offscreen, on hover
+or focus, and while the document is hidden, without changing the user's play/pause
+choice. The carousel enters view at 10% visibility so it can play on short screens;
+without IntersectionObserver, autoplay remains paused. Reduced-motion preferences
+disable automatic playback unless the user chooses to play.
+Portrait slides show neighboring photo previews. When pruning images, keep
+all candidates referenced by `srcset`, as well as fallback formats, video
+posters, and images referenced by CSS or JavaScript.
+Both dress-code tabs reuse the Fluent carousel with manual navigation
+and 2:3 portrait frames. New outfit photos are cropped around the person
+before being added as WebP assets.
+The speaker icon to the right
+of the Icelandic quote plays the supplied [Gunnar pronunciation clip](./audio/astin-finnur-ser-leid.mp3).
+Schedule annotations use
 reusable `aside.schedule-support-note` blocks inside their associated events.
 Our Story hearts appear 0.8 seconds apart and replay on visibility re-entry with
 a five-second cooldown. The Journey proposal video pauses offscreen and restarts
 from the beginning on each viewport visit, without looping while it stays visible.
-The Wedding Day uses static botanical artwork over a subtle gradient.
+The Wedding Day layers petals across its static botanical artwork. Schedule rows
+use a translucent version of the section's base color so the artwork and petals
+show through faintly without fading the schedule text. The fill and row dividers
+fade to transparent at the sides.
+Petals loop only while the section is visible, respect reduced motion, and
+can be hidden with the control above the schedule.
 
 The Journey terrain uses a transparent, 3x-resolution WebP texture for sharp,
 fast scrolling; the SVG is retained as its editable source. Re-render from the
 SVG instead of enlarging the existing WebP when changing artwork resolution.
+First Meeting, First Date, and Iceland Adventure show two labeled perspectives.
+The separate Proposal at Kerlingarfjöll section uses the same design alongside
+the photo carousel. Replace the `journey.itemN.jeremy` and `journey.itemN.marielle`
+entries (`N` is 1, 2, or 6) for the timeline, `proposal.perspective.jeremy`
+and `proposal.perspective.marielle` for the overall proposal, or
+`proposal.moment.jeremy` and `proposal.moment.marielle` for The Moment.
+Update all three language dictionaries in `js/script.js` when the stories are available; the HTML text
+in `wedding.html` is the Dutch fallback. To add perspectives to another
+milestone, copy its `timeline-perspectives` block into that milestone's
+`timeline-card`, keep the shared `journey.perspective.*` labels, and create
+distinct milestone-specific story keys and Dutch fallback text. The blocks
+stack on mobile and sit side by side on desktop, including on the featured card.
 
 ## GitHub Pages
 

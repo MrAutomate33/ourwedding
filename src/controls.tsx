@@ -8,7 +8,7 @@ import {
   OverlayDrawer, ProgressBar, Tab, TabList,
 } from '@fluentui/react-components';
 import {
-  ArrowUpRegular, DismissRegular, MicRegular, NavigationRegular, PauseRegular, PlayRegular, WeatherSquallsRegular,
+  ArrowUpRegular, DismissRegular, MicRegular, NavigationRegular, PauseRegular, PlayRegular, Speaker2Regular, WeatherSquallsRegular,
 } from '@fluentui/react-icons';
 import { weddingTheme } from './theme';
 import './controls.css';
@@ -255,22 +255,25 @@ function BackToTop() {
     })} /> : null;
 }
 
-type ProposalPhoto = {
-  src: string; srcSet?: string; sizes?: string; alt: string; width: number; height: number;
+type CarouselPhoto = {
+  src: string; srcSet?: string; sizes?: string; alt: string; altKey?: string; width: number; height: number;
   sources: { type?: string; srcSet: string; sizes?: string }[];
 };
 
-function ProposalCarousel({ photos }: { photos: ProposalPhoto[] }) {
-  const { language, labels } = useLanguage();
+function PhotoCarousel({ photos, variant }: { photos: CarouselPhoto[]; variant: 'proposal' | 'men' | 'women' }) {
+  const { language, labels, t } = useLanguage();
+  const isProposal = variant === 'proposal';
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, setPlaying] = useState(() => isProposal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
+  const [inView, setInView] = useState(false);
   const [dimensions, setDimensions] = useState(() => photos.map(({ width, height }) => ({ width, height })));
+  const carouselRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<Array<HTMLImageElement | null>>([]);
-  const suspended = hovered || focused || hidden;
+  const suspended = hovered || focused || hidden || !inView;
   const isPortrait = (index: number) => dimensions[index]?.height > dimensions[index]?.width;
   const recordDimensions = (index: number, image: HTMLImageElement) => {
     if (!image.naturalWidth || !image.naturalHeight) return;
@@ -286,6 +289,23 @@ function ProposalCarousel({ photos }: { photos: ProposalPhoto[] }) {
       if (image?.complete) recordDimensions(index, image);
     });
   }, [photos]);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!isProposal || !carousel || !('IntersectionObserver' in window)) return;
+    let wasVisible = false;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const visible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+        if (visible === wasVisible) return;
+        wasVisible = visible;
+        if (visible) setActiveIndex(0);
+        setInView(visible);
+      });
+    }, { rootMargin: '0px', threshold: 0.1 });
+    observer.observe(carousel);
+    return () => observer.disconnect();
+  }, [isProposal]);
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -308,10 +328,13 @@ function ProposalCarousel({ photos }: { photos: ProposalPhoto[] }) {
     return () => window.clearTimeout(timer);
   }, [playing, suspended, activeIndex, photos.length]);
 
-  return <AriaLiveAnnouncer><Carousel className="proposal-carousel" activeIndex={activeIndex}
+  return <AriaLiveAnnouncer><Carousel ref={carouselRef}
+    className={isProposal ? 'proposal-carousel' : 'proposal-carousel dresscode-carousel'} activeIndex={activeIndex}
     onActiveIndexChange={(_, data) => setActiveIndex(data.index)} circular groupSize={1} align="center" draggable
     announcement={(index, total) => playing && !suspended ? '' : labels.photoCount(index + 1, total)}
-    motion={reducedMotion ? { kind: 'slide', duration: 0 } : 'slide'} aria-label={labels.proposalPhotos}
+    motion={reducedMotion ? { kind: 'slide', duration: 0 } : 'slide'}
+    aria-label={isProposal ? labels.proposalPhotos : t(`dresscode.image.${variant}.gallery`,
+      variant === 'women' ? 'Voorbeelden van cocktailoutfits voor dames' : 'Voorbeelden van cocktailoutfits voor heren')}
     data-active-slide={activeIndex + 1} data-portrait={isPortrait(activeIndex)}
     data-autoplay={playing ? suspended ? 'paused' : 'playing' : 'off'}
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
@@ -320,12 +343,12 @@ function ProposalCarousel({ photos }: { photos: ProposalPhoto[] }) {
     }}>
     <CarouselViewport className="proposal-carousel-viewport">
       <CarouselSlider cardFocus>
-        {photos.map((photo, index) => <CarouselCard key={photo.src} id={`proposal-photo-${index + 1}`}
+        {photos.map((photo, index) => <CarouselCard key={photo.src} id={`${isProposal ? 'proposal' : `dresscode-${variant}`}-photo-${index + 1}`}
           autoSize className="proposal-carousel-card" data-portrait={isPortrait(index)}
-          style={{ width: `min(calc(100% - 0.75rem), calc(var(--proposal-photo-height) * ${
+          style={isProposal ? { width: `min(calc(100% - 0.75rem), calc(var(--proposal-photo-height) * ${
             dimensions[index]?.width && dimensions[index]?.height
               ? dimensions[index].width / dimensions[index].height : 1
-          }))` }}
+          }))` } : undefined}
           aria-label={labels.photoCount(index + 1, photos.length)}>
           <div className="proposal-carousel-frame">
             <picture className="proposal-carousel-main">
@@ -335,7 +358,10 @@ function ProposalCarousel({ photos }: { photos: ProposalPhoto[] }) {
                 width={photo.width || undefined} height={photo.height || undefined}
                 ref={(image) => { imageRefs.current[index] = image; }}
                 onLoad={(event) => recordDimensions(index, event.currentTarget)}
-                alt={proposalPhotoAlts[language][index] ?? photo.alt} loading="lazy" decoding="async" draggable={false} />
+                alt={isProposal ? proposalPhotoAlts[language][index] ?? photo.alt
+                  : photo.altKey ? t(photo.altKey, photo.alt) : photo.alt}
+                aria-describedby={isProposal ? undefined : `dresscode-image-${variant}-note`}
+                loading="lazy" decoding="async" draggable={false} />
             </picture>
           </div>
         </CarouselCard>)}
@@ -349,9 +375,9 @@ function ProposalCarousel({ photos }: { photos: ProposalPhoto[] }) {
       </CarouselNav>
       <CarouselButton navType="next" appearance="secondary" shape="circular" size="large"
         aria-label={labels.nextPhoto} />
-      <Button appearance="secondary" shape="circular" size="large" icon={playing ? <PauseRegular /> : <PlayRegular />}
+      {isProposal && <Button appearance="secondary" shape="circular" size="large" icon={playing ? <PauseRegular /> : <PlayRegular />}
         aria-label={playing ? labels.pausePhotos : labels.playPhotos} aria-pressed={playing}
-        onClick={() => setPlaying((enabled) => !enabled)} />
+        onClick={() => setPlaying((enabled) => !enabled)} />}
     </div>
   </Carousel></AriaLiveAnnouncer>;
 }
@@ -517,6 +543,35 @@ function WindControls({ game, meter, status }: { game: HTMLElement; meter: HTMLE
   </>;
 }
 
+function ProposalPronunciation({ audio }: { audio: HTMLAudioElement }) {
+  const { t } = useLanguage();
+  const [playbackFailed, setPlaybackFailed] = useState(false);
+  const label = t('proposal.pronunciation.play', 'Luister in het IJslands');
+  return <>
+    <Button appearance="subtle" icon={<Speaker2Regular />} aria-label={label} title={label} onClick={() => {
+      setPlaybackFailed(false);
+      audio.currentTime = 0;
+      void audio.play().catch(() => setPlaybackFailed(true));
+    }} />
+    <div role="status">
+      {playbackFailed && t('proposal.pronunciation.error', 'De uitspraak kon niet worden afgespeeld.')}
+    </div>
+  </>;
+}
+
+function WeddingPetalsControl({ section }: { section: HTMLElement }) {
+  const { t } = useLanguage();
+  const [hidden, setHidden] = useState(false);
+  return (
+    <Button appearance="subtle" size="small" onClick={() => {
+      section.toggleAttribute('data-petals-off', !hidden);
+      setHidden(!hidden);
+    }}>
+      {hidden ? t('wedding.petals.show', 'Bloemblaadjes tonen') : t('wedding.petals.hide', 'Bloemblaadjes verbergen')}
+    </Button>
+  );
+}
+
 function mount(element: HTMLElement, children: ReactNode, className = '') {
   if (element.dataset.fluentMounted) return;
   element.dataset.fluentMounted = 'true';
@@ -529,6 +584,12 @@ function mount(element: HTMLElement, children: ReactNode, className = '') {
 export function mountControls(): void {
   const navigation = document.querySelector<HTMLElement>('[data-fluent-navigation]');
   if (navigation) mount(navigation, <Navigation />, 'fluent-navigation-provider');
+
+  const weddingDay = document.getElementById('wedding-day');
+  const petalsControl = weddingDay?.querySelector<HTMLElement>('[data-wedding-petals-control]');
+  if (weddingDay && petalsControl && 'IntersectionObserver' in window) {
+    mount(petalsControl, <WeddingPetalsControl section={weddingDay} />);
+  }
 
   document.querySelectorAll<HTMLElement>('[data-fluent-language]').forEach((element) => {
     mount(element, <LanguageMenu />);
@@ -569,13 +630,20 @@ export function mountControls(): void {
     mount(tabs, <DresscodeTabs panels={panels} />);
   }
 
-  const proposal = document.querySelector<HTMLElement>('[data-proposal-carousel]');
-  if (proposal && !proposal.dataset.fluentMounted) {
-    const photos = Array.from(proposal.querySelectorAll('img')).map((image): ProposalPhoto => ({
+  const pronunciation = document.querySelector<HTMLElement>('[data-proposal-pronunciation]');
+  const audio = document.getElementById('proposal-pronunciation');
+  if (pronunciation && audio instanceof HTMLAudioElement) {
+    mount(pronunciation, <ProposalPronunciation audio={audio} />);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-proposal-carousel], [data-dresscode-carousel="men"], [data-dresscode-carousel="women"]').forEach((gallery) => {
+    if (gallery.dataset.fluentMounted) return;
+    const photos = Array.from(gallery.querySelectorAll('img')).map((image): CarouselPhoto => ({
       src: image.getAttribute('src') ?? '',
       srcSet: image.getAttribute('srcset') ?? undefined,
       sizes: image.getAttribute('sizes') ?? undefined,
       alt: image.alt,
+      altKey: image.dataset.i18nAria,
       width: Number(image.getAttribute('width')) || image.naturalWidth,
       height: Number(image.getAttribute('height')) || image.naturalHeight,
       sources: Array.from(image.closest('picture')?.querySelectorAll('source') ?? []).map((source) => ({
@@ -584,8 +652,10 @@ export function mountControls(): void {
         sizes: source.getAttribute('sizes') ?? undefined,
       })),
     }));
-    if (photos.length) mount(proposal, <ProposalCarousel photos={photos} />);
-  }
+    if (photos.length) mount(gallery, <PhotoCarousel photos={photos}
+      variant={gallery.hasAttribute('data-proposal-carousel') ? 'proposal'
+        : gallery.dataset.dresscodeCarousel === 'women' ? 'women' : 'men'} />);
+  });
 
   const game = document.querySelector<HTMLElement>('[data-wind-game]');
   const actions = game?.querySelector<HTMLElement>('.wind-game__actions');
