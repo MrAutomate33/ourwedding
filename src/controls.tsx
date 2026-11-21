@@ -265,7 +265,7 @@ function PhotoCarousel({ photos, variant }: { photos: CarouselPhoto[]; variant: 
   const isProposal = variant === 'proposal';
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [playing, setPlaying] = useState(() => isProposal && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
@@ -292,14 +292,14 @@ function PhotoCarousel({ photos, variant }: { photos: CarouselPhoto[]; variant: 
 
   useEffect(() => {
     const carousel = carouselRef.current;
-    if (!isProposal || !carousel || !('IntersectionObserver' in window)) return;
+    if (!carousel || !('IntersectionObserver' in window)) return;
     let wasVisible = false;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const visible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
         if (visible === wasVisible) return;
         wasVisible = visible;
-        if (visible) setActiveIndex(0);
+        if (visible && isProposal) setActiveIndex(0);
         setInView(visible);
       });
     }, { rootMargin: '0px', threshold: 0.1 });
@@ -375,9 +375,9 @@ function PhotoCarousel({ photos, variant }: { photos: CarouselPhoto[]; variant: 
       </CarouselNav>
       <CarouselButton navType="next" appearance="secondary" shape="circular" size="large"
         aria-label={labels.nextPhoto} />
-      {isProposal && <Button appearance="secondary" shape="circular" size="large" icon={playing ? <PauseRegular /> : <PlayRegular />}
+      <Button appearance="secondary" shape="circular" size="large" icon={playing ? <PauseRegular /> : <PlayRegular />}
         aria-label={playing ? labels.pausePhotos : labels.playPhotos} aria-pressed={playing}
-        onClick={() => setPlaying((enabled) => !enabled)} />}
+        onClick={() => setPlaying((enabled) => !enabled)} />
     </div>
   </Carousel></AriaLiveAnnouncer>;
 }

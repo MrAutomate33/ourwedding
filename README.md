@@ -45,8 +45,10 @@ disable automatic playback unless the user chooses to play.
 Portrait slides show neighboring photo previews. When pruning images, keep
 all candidates referenced by `srcset`, as well as fallback formats, video
 posters, and images referenced by CSS or JavaScript.
-Both dress-code tabs reuse the Fluent carousel with manual navigation
-and 2:3 portrait frames. New outfit photos are cropped around the person
+Both dress-code tabs reuse the Fluent carousel with the same five-second
+looping autoplay and pause controls. Only the visible gallery plays, and
+each tab keeps its place when you switch away. Outfit photos use 2:3
+portrait frames and are cropped around the person
 before being added as WebP assets.
 The speaker icon to the right
 of the Icelandic quote plays the supplied [Gunnar pronunciation clip](./audio/astin-finnur-ser-leid.mp3).
