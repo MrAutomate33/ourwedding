@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import {
@@ -124,6 +124,19 @@ const moreNavigation = [
   ['#ceremony-masters', 'nav.ceremony', 'Ceremoniemeesters'],
 ] as const;
 
+function SubpageNavigation({ weddingPage }: { weddingPage: string }) {
+  const { t } = useLanguage();
+  return (
+    <div className="container fluent-navigation">
+      <a className="navbar-brand" href={weddingPage}>M &amp; J · 2027</a>
+      <div className="d-flex align-items-center gap-2">
+        <Button as="a" href={weddingPage} appearance="secondary" className="fluent-nav-link">{t('nav.back', 'Terug')}</Button>
+        <LanguageMenu />
+      </div>
+    </div>
+  );
+}
+
 function Navigation() {
   const { t, labels } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -207,14 +220,34 @@ function AnchorButton({ spec }: { spec: AnchorSpec }) {
 function RsvpButton({ iframe, container }: { iframe: HTMLIFrameElement; container: HTMLElement }) {
   const { t } = useLanguage();
   const [loaded, setLoaded] = useState(Boolean(iframe.getAttribute('src')));
-  if (loaded) return null;
-  return <Button appearance="primary" onClick={() => {
-    if (iframe.dataset.src) {
-      iframe.src = iframe.dataset.src;
-      container.classList.add('is-loaded');
-      setLoaded(true);
+  const loadForm = useCallback(() => {
+    if (!iframe.dataset.src || iframe.hasAttribute('src')) return;
+    iframe.src = iframe.dataset.src;
+    container.classList.add('is-loaded');
+    setLoaded(true);
+  }, [container, iframe]);
+
+  useEffect(() => {
+    if (loaded || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      loadForm();
+    });
+    const observeForm = () => observer.observe(container);
+    if (document.body.classList.contains('page-ready')) {
+      observeForm();
+    } else {
+      document.addEventListener('site-ready', observeForm, { once: true });
     }
-  }}>{t('rsvp.load', 'Toon RSVP-formulier')}</Button>;
+    return () => {
+      document.removeEventListener('site-ready', observeForm);
+      observer.disconnect();
+    };
+  }, [container, loaded, loadForm]);
+
+  if (loaded) return null;
+  return <Button appearance="primary" onClick={loadForm}>{t('rsvp.load', 'Toon RSVP-formulier')}</Button>;
 }
 
 function DresscodeTabs({ panels }: { panels: HTMLElement[] }) {
@@ -582,7 +615,10 @@ function mount(element: HTMLElement, children: ReactNode, className = '') {
 
 export function mountControls(): void {
   const navigation = document.querySelector<HTMLElement>('[data-fluent-navigation]');
-  if (navigation) mount(navigation, <Navigation />, 'fluent-navigation-provider');
+  if (navigation) {
+    const weddingPage = navigation.dataset.fluentNavigation;
+    mount(navigation, weddingPage ? <SubpageNavigation weddingPage={weddingPage} /> : <Navigation />, 'fluent-navigation-provider');
+  }
 
   const weddingDay = document.getElementById('wedding-day');
   const petalsControl = weddingDay?.querySelector<HTMLElement>('[data-wedding-petals-control]');

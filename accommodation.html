@@ -17,47 +17,99 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="accommodation-page">
-<nav class="navbar navbar-dark navbar-wedding py-3">
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top navbar-wedding" data-fluent-navigation="wedding.html">
   <div class="container">
-    <a class="navbar-brand" href="index.html">M &amp; J · 2027</a>
-    <div class="d-flex align-items-center">
-      <a href="index.html" class="btn btn-rsvp btn-sm me-2" data-i18n="accommodation.back">Terug naar site</a>
-      <div class="lang-switcher" data-fluent-language>
-        <button class="lang-trigger" type="button" aria-label="Taal kiezen"><span class="lang-flag flag-nl lang-current-flag"></span><span class="lang-current">NL</span></button>
-        <ul class="dropdown-menu dropdown-menu-end lang-menu">
-          <li><button class="dropdown-item lang-btn active" data-lang-btn="nl"><span class="lang-flag flag-nl"></span> Nederlands</button></li>
-          <li><button class="dropdown-item lang-btn" data-lang-btn="en"><span class="lang-flag flag-us"></span> English</button></li>
-          <li><button class="dropdown-item lang-btn" data-lang-btn="fr"><span class="lang-flag flag-fr"></span> Français</button></li>
-        </ul>
-      </div>
-    </div>
+    <a class="navbar-brand" href="wedding.html">M &amp; J · 2027</a>
+    <a href="wedding.html" class="btn btn-outline-primary btn-sm" data-i18n="nav.back">Terug</a>
   </div>
 </nav>
 
-<main>
+<main id="main-content">
   <section class="bg-mist">
     <div class="container">
       <div class="text-center mb-5">
         <p class="section-label" data-i18n="accommodation.label">Overnachten</p>
         <h1 data-i18n="accommodation.h3">Overnachtingsmogelijkheden in de buurt</h1>
       </div>
-      <p class="accommodation-intro" data-i18n="accommodation.lead">Gasten regelen en boeken hun eigen overnachting. Hieronder vind je enkele mogelijkheden.</p>
-      <p class="accommodation-disclaimer" data-i18n="accommodation.disclaimer">Dit zijn suggesties van de trouwlocatie. Wij hebben geen samenwerking met en geen persoonlijke ervaring met deze accommodaties.</p>
+      <p class="accommodation-intro" data-i18n="accommodation.lead">Na het laatste nummer nog liever niet naar huis? We hebben een paar plekken in de buurt op een rij gezet. Je kunt rechtstreeks bij je gekozen accommodatie boeken.</p>
+      <p class="accommodation-disclaimer" data-i18n="accommodation.disclaimer">We kregen deze tips van onze trouwlocatie en hebben hier zelf niet overnacht.</p>
       <div class="accommodation-directory">
-        <div class="col-lg-10 mx-auto">
-          <h2 class="h5" data-i18n="accommodation.driebergen.h">Driebergen-Rijsenburg</h2>
-          <article class="accommodation-option">
-            <h3 class="h6"><a href="https://www.landgoeddehorst.nl/" target="_blank" rel="noopener noreferrer">Landgoed de Horst</a></h3>
-            <p data-i18n="accommodation.horst.one">Overnacht na het trouwfeest op Buitenplaats Sparrendaal op Landgoed de Horst te Driebergen. Om in de romantische sfeer te blijven wordt je de volgende ochtend heerlijk wakker tussen de boomtoppen onder het genot van vogelgezang. Je begint de dag goed met een uitgebreid ontbijtbuffet waar je kunt nagenieten van het gezellige feest van de avond ervoor. Kamerprijzen vanaf € 90,- per nacht inclusief ontbijt (exclusief toeristenbelasting).</p>
-            <p data-i18n="accommodation.horst.two">Landgoed de Horst is gunstig gelegen, met gratis parkeergelegenheid. Mocht je gebruik willen maken van een taxi, dan kan dat uiteraard via de receptie van het landgoed geregeld worden. Verder beschikt het hotel over gratis Wi-fi.</p>
+        <h2 class="h5 mb-4" data-i18n="accommodation.driebergen.h">Driebergen-Rijsenburg</h2>
+        <div class="accommodation-grid">
+          <article class="accommodation-option" aria-labelledby="stay-horst">
+            <div class="accommodation-option__media">
+              <img src="img/landgoed-de-horst-sm.webp"
+                srcset="img/landgoed-de-horst-sm.webp 480w, img/landgoed-de-horst-md.webp 960w"
+                sizes="(min-width: 768px) 440px, (min-width: 576px) 510px, calc(100vw - 1.5rem)"
+                width="480" height="270" loading="lazy" decoding="async"
+                alt="Het landhuis van Landgoed de Horst achter een vijver en bomen" data-i18n-aria="accommodation.horst.photo">
+            </div>
+            <div class="accommodation-option__body">
+              <h3 class="h5" id="stay-horst">Landgoed de Horst</h3>
+              <div class="accommodation-option__travel">
+                <p data-i18n="accommodation.travel">Vanaf Buitenplaats Sparrendaal</p>
+                <dl>
+                  <div><dt data-i18n="accommodation.car">Met de auto</dt><dd>4 min · <span data-i18n="accommodation.horst.car-distance">1,6 km</span></dd></div>
+                  <div><dt data-i18n="accommodation.walk">Te voet</dt><dd>21 min · <span data-i18n="accommodation.horst.walk-distance">1,5 km</span></dd></div>
+                  <div><dt data-i18n="accommodation.crawl">Kruipend</dt><dd>45–90 min · <span data-i18n="accommodation.horst.walk-distance">1,5 km</span></dd></div>
+                </dl>
+              </div>
+              <p data-i18n="accommodation.horst.one">Een hotel op een bosrijk landgoed, vlak bij Sparrendaal. Een fijne optie als je na het feest snel op je kamer wilt zijn en de volgende ochtend rustig wilt ontbijten. Er zijn een- en tweepersoonskamers en je kunt op het terrein parkeren.</p>
+              <div class="accommodation-option__action">
+                <a href="https://www.landgoeddehorst.nl/" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer" data-i18n="accommodation.website">Bezoek website</a>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Buitenplaats+Sparrendaal%2C+Driebergen&amp;destination=Landgoed+de+Horst%2C+Driebergen" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              </div>
+            </div>
           </article>
-          <article class="accommodation-option">
-            <h3 class="h6"><a href="https://www.bergsebossen.nl/" target="_blank" rel="noopener noreferrer">Hotel Bergse Bossen</a></h3>
-            <p data-i18n="accommodation.bergse.full">Midden in Nationaal Park Utrechtse Heuvelrug staat Hotel Bergse Bossen. Centraal gelegen, goed bereikbaar en omringd door prachtige natuur. Je kunt bij Hotel Bergse Bossen overnachten in één van de 65 comfortabele hotelkamers. Alle kamers kijken uit op het omliggende groen en het hele hotel is gelijkvloers. De kamers beschikken over douche en toilet, televisie, radio, telefoon en een kluisje. Kamerprijzen vanaf €50,- per persoon inclusief ontbijt. Je kunt kiezen voor een één- of tweepersoonskamer, maar ze hebben ook een bruidskamer, driepersoonskamers, mindervalidenkamers en hotelbungalows. Voor het boeken van een kamer kun je contact opnemen via banqueting@bergsebossen.nl. Wanneer je bij ons op de trouwlocatie gaat trouwen, kunnen wij een kortingscode aanbieden waarmee jullie en jullie gasten 10% korting krijgen op een hotelovernachting, exclusief citytax. Laat het ons weten wanneer je wilt boeken, dan sturen wij de kortingscode naar je toe.</p>
+          <article class="accommodation-option" aria-labelledby="stay-bergse">
+            <div class="accommodation-option__media">
+              <img src="img/hotel-bergse-bossen-sm.webp"
+                srcset="img/hotel-bergse-bossen-sm.webp 480w, img/hotel-bergse-bossen-md.webp 596w"
+                sizes="(min-width: 768px) 440px, (min-width: 576px) 510px, calc(100vw - 1.5rem)"
+                width="480" height="270" loading="lazy" decoding="async" style="object-position: 15% center;"
+                alt="De ingang van Hotel Bergse Bossen met een trap en een naambord op de houten gevel" data-i18n-aria="accommodation.bergse.photo">
+            </div>
+            <div class="accommodation-option__body">
+              <h3 class="h5" id="stay-bergse">Hotel Bergse Bossen</h3>
+              <div class="accommodation-option__travel">
+                <p data-i18n="accommodation.travel">Vanaf Buitenplaats Sparrendaal</p>
+                <dl>
+                  <div><dt data-i18n="accommodation.car">Met de auto</dt><dd>6 min · <span data-i18n="accommodation.bergse.car-distance">2,7 km</span></dd></div>
+                  <div><dt data-i18n="accommodation.walk">Te voet</dt><dd>35 min · <span data-i18n="accommodation.bergse.walk-distance">2,5 km</span></dd></div>
+                  <div><dt data-i18n="accommodation.crawl">Kruipend</dt><dd>75–150 min · <span data-i18n="accommodation.bergse.walk-distance">2,5 km</span></dd></div>
+                </dl>
+              </div>
+              <p data-i18n="accommodation.bergse.full">Wil je de volgende ochtend nog even het bos in? Bij Bergse Bossen slaap je tussen de bomen, in een kamer op de begane grond of in een tiny house. Voor een hotelkamer kun je mailen naar banqueting@bergsebossen.nl en de code hieronder vermelden voor 10% korting.</p>
+              <div class="accommodation-option__action">
+                <a href="https://www.bergsebossen.nl/" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer" data-i18n="accommodation.website">Bezoek website</a>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Buitenplaats+Sparrendaal%2C+Driebergen&amp;destination=Hotel+Bergse+Bossen%2C+Driebergen" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                <details class="accommodation-discount">
+                  <summary>
+                    <span class="accommodation-discount__prompt" data-i18n="accommodation.discount.reveal">Bekijk kortingscode</span>
+                    <span class="accommodation-discount__code"><span class="visually-hidden" data-i18n="accommodation.discount.label">Kortingscode:</span> <strong>#bruiloftsparrendaal</strong></span>
+                  </summary>
+                </details>
+              </div>
+            </div>
           </article>
-          <article class="accommodation-option">
-            <h3 class="h6"><a href="https://bedandbreakfastdriebergen.nl/" target="_blank" rel="noopener noreferrer">B&amp;B Passage</a></h3>
-            <p data-i18n="accommodation.passage.full">B&amp;B Passage | 3 kamers | Op loopafstand van Buitenplaats Sparrendaal treft u tevens B&amp;B Passage met 3 kamers.</p>
+          <article class="accommodation-option" aria-labelledby="stay-passage">
+            <div class="accommodation-option__media"><i class="bi bi-house" aria-hidden="true"></i></div>
+            <div class="accommodation-option__body">
+              <h3 class="h5" id="stay-passage">B&amp;B Passage</h3>
+              <div class="accommodation-option__travel">
+                <p data-i18n="accommodation.travel">Vanaf Buitenplaats Sparrendaal</p>
+                <dl>
+                  <div><dt data-i18n="accommodation.car">Met de auto</dt><dd>2 min · 600 m</dd></div>
+                  <div><dt data-i18n="accommodation.walk">Te voet</dt><dd>9 min · 600 m</dd></div>
+                  <div><dt data-i18n="accommodation.crawl">Kruipend</dt><dd>18–36 min · 600 m</dd></div>
+                </dl>
+              </div>
+              <p data-i18n="accommodation.passage.full">Loop je na het feest liever terug? Deze kleine B&amp;B in het centrum van Driebergen ligt van de drie het dichtst bij Sparrendaal. Er is een tuin en een tuinhuisje voor één persoon.</p>
+              <div class="accommodation-option__action">
+                <a href="https://bedandbreakfastdriebergen.nl/" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer" data-i18n="accommodation.website">Bezoek website</a>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Buitenplaats+Sparrendaal%2C+Driebergen&amp;destination=B%26B+Passage%2C+Driebergen" class="btn btn-outline-primary" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>

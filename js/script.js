@@ -11,7 +11,7 @@
 const translations = {
   nl: {
     // Navigation
-    'nav.home': 'Home', 'nav.more': 'Meer', 'nav.story': 'Ons verhaal', 'nav.journey': 'Onze reis',
+    'nav.home': 'Home', 'nav.back': 'Terug', 'nav.more': 'Meer', 'nav.story': 'Ons verhaal', 'nav.journey': 'Onze reis',
     'nav.proposal': 'Het aanzoek', 'nav.wedding': 'Trouwdag', 'nav.location': 'Locatie',
     'nav.rsvp': 'RSVP', 'nav.dresscode': 'Dresscode', 'nav.gifts': 'Cadeaus', 'nav.accommodation': 'Overnachting',
     'nav.ceremony': 'Ceremoniemeesters',
@@ -88,12 +88,18 @@ const translations = {
     'location.parking.h': 'Parkeren', 'location.parking.text': 'De parkeerplaats ligt vlak bij de locatie, net om de hoek. Vanaf daar is er een aparte ingang naar Buitenplaats Sparrendaal.', 'location.parking.link': 'Open parkeerroute',
     'location.accom.h': 'Overnachting', 'location.accom.text': 'Gasten regelen en boeken hun overnachting zelf.', 'location.accom.link': 'Bekijk overnachtingsmogelijkheden',
     'location.taxi.h': 'Taxi & vervoer', 'location.taxi.intro': 'Hieronder vind je een aantal lokale taxi-opties.',
-    'accommodation.label': 'Overnachten', 'accommodation.h3': 'Overnachtingsmogelijkheden in de buurt', 'accommodation.lead': 'Gasten regelen en boeken hun eigen overnachting. Hieronder vind je enkele mogelijkheden.', 'accommodation.disclaimer': 'Dit zijn suggesties van de trouwlocatie. Wij hebben geen samenwerking met en geen persoonlijke ervaring met deze accommodaties.',
+    'accommodation.label': 'Overnachten', 'accommodation.h3': 'Overnachtingsmogelijkheden in de buurt', 'accommodation.lead': 'Na het laatste nummer nog liever niet naar huis? We hebben een paar plekken in de buurt op een rij gezet. Je kunt rechtstreeks bij je gekozen accommodatie boeken.', 'accommodation.disclaimer': 'We kregen deze tips van onze trouwlocatie en hebben hier zelf niet overnacht.',
     'accommodation.driebergen.h': 'Driebergen-Rijsenburg', 'accommodation.horst': 'Hotel in Driebergen-Rijsenburg, met parkeergelegenheid en ontbijtopties.', 'accommodation.bergse': 'Hotel aan de rand van Nationaal Park Utrechtse Heuvelrug met verschillende kamertypes.', 'accommodation.passage': 'Kleinschalige bed & breakfast in Driebergen-Rijsenburg, op loopafstand van Buitenplaats Sparrendaal.',
-    'accommodation.horst.one': 'Overnacht na het trouwfeest op Buitenplaats Sparrendaal op Landgoed de Horst te Driebergen. Om in de romantische sfeer te blijven wordt je de volgende ochtend heerlijk wakker tussen de boomtoppen onder het genot van vogelgezang. Je begint de dag goed met een uitgebreid ontbijtbuffet waar je kunt nagenieten van het gezellige feest van de avond ervoor. Kamerprijzen vanaf € 90,- per nacht inclusief ontbijt (exclusief toeristenbelasting).',
-    'accommodation.horst.two': 'Landgoed de Horst is gunstig gelegen, met gratis parkeergelegenheid. Mocht je gebruik willen maken van een taxi, dan kan dat uiteraard via de receptie van het landgoed geregeld worden. Verder beschikt het hotel over gratis Wi-fi.',
-    'accommodation.bergse.full': 'Midden in Nationaal Park Utrechtse Heuvelrug staat Hotel Bergse Bossen. Centraal gelegen, goed bereikbaar en omringd door prachtige natuur. Je kunt bij Hotel Bergse Bossen overnachten in één van de 65 comfortabele hotelkamers. Alle kamers kijken uit op het omliggende groen en het hele hotel is gelijkvloers. De kamers beschikken over douche en toilet, televisie, radio, telefoon en een kluisje. Kamerprijzen vanaf €50,- per persoon inclusief ontbijt. Je kunt kiezen voor een één- of tweepersoonskamer, maar ze hebben ook een bruidskamer, driepersoonskamers, mindervalidenkamers en hotelbungalows. Voor het boeken van een kamer kun je contact opnemen via banqueting@bergsebossen.nl. Wanneer je bij ons op de trouwlocatie gaat trouwen, kunnen wij een kortingscode aanbieden waarmee jullie en jullie gasten 10% korting krijgen op een hotelovernachting, exclusief citytax. Laat het ons weten wanneer je wilt boeken, dan sturen wij de kortingscode naar je toe.',
-    'accommodation.passage.full': 'B&B Passage | 3 kamers | Op loopafstand van Buitenplaats Sparrendaal treft u tevens B&B Passage met 3 kamers.',
+    'accommodation.horst.one': 'Een hotel op een bosrijk landgoed, vlak bij Sparrendaal. Een fijne optie als je na het feest snel op je kamer wilt zijn en de volgende ochtend rustig wilt ontbijten. Er zijn een- en tweepersoonskamers en je kunt op het terrein parkeren.',
+    'accommodation.horst.photo': 'Het landhuis van Landgoed de Horst achter een vijver en bomen',
+    'accommodation.bergse.photo': 'De ingang van Hotel Bergse Bossen met een trap en een naambord op de houten gevel',
+    'accommodation.bergse.full': 'Wil je de volgende ochtend nog even het bos in? Bij Bergse Bossen slaap je tussen de bomen, in een kamer op de begane grond of in een tiny house. Voor een hotelkamer kun je mailen naar banqueting@bergsebossen.nl en de code hieronder vermelden voor 10% korting.',
+    'accommodation.discount.reveal': 'Bekijk kortingscode', 'accommodation.discount.label': 'Kortingscode:',
+    'accommodation.travel': 'Vanaf Buitenplaats Sparrendaal', 'accommodation.website': 'Bezoek website',
+    'accommodation.car': 'Met de auto', 'accommodation.walk': 'Te voet', 'accommodation.crawl': 'Kruipend',
+    'accommodation.horst.car-distance': '1,6 km', 'accommodation.horst.walk-distance': '1,5 km',
+    'accommodation.bergse.car-distance': '2,7 km', 'accommodation.bergse.walk-distance': '2,5 km',
+    'accommodation.passage.full': 'Loop je na het feest liever terug? Deze kleine B&B in het centrum van Driebergen ligt van de drie het dichtst bij Sparrendaal. Er is een tuin en een tuinhuisje voor één persoon.',
     'accommodation.nearby.h': 'In de omgeving', 'accommodation.jans': 'Bed & breakfast in Langbroek, op ongeveer een kwartier rijden van de locatie.', 'accommodation.valk': 'Groter hotel in Veenendaal met kamers en wellness- en fitnessfaciliteiten.', 'accommodation.overberg': 'Viersterrenhotel in Overberg, aan de rand van Nationaal Park Utrechtse Heuvelrug.',
     'accommodation.amerongen.h': 'Amerongen', 'accommodation.gasthuys': 'Bed & breakfast met vier kamers in een gerestaureerde boerderij, inclusief ontbijt.', 'accommodation.buitenlust': 'Restaurant met vijf hotelkamers in Amerongen.', 'accommodation.napoleonschuur': 'Vijf designkamers in een gerestaureerd historisch pand in Amerongen.',
     'accommodation.wijk.h': 'Wijk bij Duurstede', 'accommodation.dijklodges': 'Vijf lodges op een historisch boerderijterrein, op ongeveer tien minuten rijden van de locatie.',
@@ -165,7 +171,7 @@ const translations = {
   },
 
   en: {
-    'nav.home': 'Home', 'nav.more': 'More', 'nav.story': 'Our story', 'nav.journey': 'Our journey',
+    'nav.home': 'Home', 'nav.back': 'Back', 'nav.more': 'More', 'nav.story': 'Our story', 'nav.journey': 'Our journey',
     'nav.proposal': 'The proposal', 'nav.wedding': 'Wedding day', 'nav.location': 'Location',
     'nav.rsvp': 'RSVP', 'nav.dresscode': 'Dress code', 'nav.gifts': 'Gifts', 'nav.accommodation': 'Accommodation',
     'nav.ceremony': 'Ceremony masters',
@@ -239,12 +245,18 @@ const translations = {
     'location.parking.h': 'Parking', 'location.parking.text': 'The parking area is close to the venue, just around the corner. From there, a separate entrance leads to Buitenplaats Sparrendaal.', 'location.parking.link': 'Open parking route',
     'location.accom.h': 'Accommodation', 'location.accom.text': 'Guests arrange and book their own accommodation.', 'location.accom.link': 'View accommodation options',
     'location.taxi.h': 'Taxi & Transport', 'location.taxi.intro': 'Here are several local taxi options.',
-    'accommodation.label': 'Accommodation', 'accommodation.h3': 'Accommodation options nearby', 'accommodation.lead': 'Guests arrange and book their own accommodation. Here are several options.', 'accommodation.disclaimer': 'These are suggestions from the wedding venue. We are not affiliated with these locations and have no personal experience with them.',
+    'accommodation.label': 'Accommodation', 'accommodation.h3': 'Accommodation options nearby', 'accommodation.lead': 'Not quite ready to head home after the last song? We’ve put together a few places to stay nearby. Please book directly with whichever place you choose.', 'accommodation.disclaimer': 'Our wedding venue suggested these places. We haven’t stayed at them ourselves.',
     'accommodation.driebergen.h': 'Driebergen-Rijsenburg', 'accommodation.horst': 'Hotel in Driebergen-Rijsenburg, with parking and breakfast options.', 'accommodation.bergse': 'Hotel on the edge of Utrechtse Heuvelrug National Park with several room types.', 'accommodation.passage': 'Small bed and breakfast in Driebergen-Rijsenburg, within walking distance of Buitenplaats Sparrendaal.',
-    'accommodation.horst.one': 'Stay at Landgoed de Horst in Driebergen after the wedding celebration at Buitenplaats Sparrendaal. Wake the next morning among the treetops, with birdsong all around, and start the day with an extensive breakfast buffet. Rates start at EUR 90 per night including breakfast, excluding tourist tax.',
-    'accommodation.horst.two': 'Landgoed de Horst is conveniently located and offers free parking. A taxi can be arranged through the hotel reception, and the hotel also provides free Wi-Fi.',
-    'accommodation.bergse.full': 'Hotel Bergse Bossen is located in Utrechtse Heuvelrug National Park, with 65 comfortable rooms overlooking the surrounding greenery. The hotel is fully on one level and offers a range of room types, including accessible rooms, family rooms and hotel bungalows. Rates start at EUR 50 per person including breakfast. For bookings, contact banqueting@bergsebossen.nl. A 10% accommodation discount code may be available for wedding guests, excluding city tax; contact us when you would like to book so we can send it to you.',
-    'accommodation.passage.full': 'B&B Passage | 3 rooms | B&B Passage is within walking distance of Buitenplaats Sparrendaal and has three rooms.',
+    'accommodation.horst.one': 'A hotel on a wooded estate near Sparrendaal. It’s a good option if you’d like a short trip back after the party and a slow breakfast the next morning. There are single and double rooms, and you can park on site.',
+    'accommodation.horst.photo': 'The manor at Landgoed de Horst framed by trees, with a pond in front',
+    'accommodation.bergse.photo': 'The entrance to Hotel Bergse Bossen, with steps and a sign on the wooden wall',
+    'accommodation.bergse.full': 'Fancy a walk in the woods the next morning? At Bergse Bossen you can stay among the trees in a ground-floor room or a tiny house. To book a hotel room, email banqueting@bergsebossen.nl and mention the code below for 10% off.',
+    'accommodation.discount.reveal': 'View discount code', 'accommodation.discount.label': 'Discount code:',
+    'accommodation.travel': 'From Buitenplaats Sparrendaal', 'accommodation.website': 'Visit website',
+    'accommodation.car': 'By car', 'accommodation.walk': 'On foot', 'accommodation.crawl': 'Crawling',
+    'accommodation.horst.car-distance': '1.6 km', 'accommodation.horst.walk-distance': '1.5 km',
+    'accommodation.bergse.car-distance': '2.7 km', 'accommodation.bergse.walk-distance': '2.5 km',
+    'accommodation.passage.full': 'Rather walk back after the party? This small B&B in the centre of Driebergen is the closest of the three to Sparrendaal. There’s a garden and a little garden house for one.',
     'accommodation.nearby.h': 'In the area', 'accommodation.jans': 'Bed and breakfast in Langbroek, about a 15-minute drive from the venue.', 'accommodation.valk': 'Larger hotel in Veenendaal with rooms, wellness and fitness facilities.', 'accommodation.overberg': 'Four-star hotel in Overberg on the edge of Utrechtse Heuvelrug National Park.',
     'accommodation.amerongen.h': 'Amerongen', 'accommodation.gasthuys': 'Four-room bed and breakfast in a restored farmhouse, with breakfast included.', 'accommodation.buitenlust': 'Restaurant with five hotel rooms in Amerongen.', 'accommodation.napoleonschuur': 'Five design rooms in a restored historic building in Amerongen.',
     'accommodation.wijk.h': 'Wijk bij Duurstede', 'accommodation.dijklodges': 'Five lodges on a historic farm site, approximately a 10-minute drive from the venue.',
@@ -311,7 +323,7 @@ const translations = {
   },
 
   fr: {
-    'nav.home': 'Accueil', 'nav.more': 'Plus', 'nav.story': 'Notre histoire', 'nav.journey': 'Notre voyage',
+    'nav.home': 'Accueil', 'nav.back': 'Retour', 'nav.more': 'Plus', 'nav.story': 'Notre histoire', 'nav.journey': 'Notre voyage',
     'nav.proposal': 'La demande', 'nav.wedding': 'Le mariage', 'nav.location': 'Lieu',
     'nav.rsvp': 'RSVP', 'nav.dresscode': 'Tenue', 'nav.gifts': 'Cadeaux', 'nav.accommodation': 'Hébergement',
     'nav.ceremony': 'Ma\u00eetres de C\u00e9r\u00e9monie',
@@ -440,12 +452,18 @@ const translations = {
     'location.parking.link': 'Ouvrir l\u2019itin\u00e9raire du parking',
     'location.accom.text': 'Les invités organisent et réservent eux-mêmes leur hébergement.', 'location.accom.link': 'Voir les possibilités d’hébergement',
     'location.taxi.intro': 'Voici quelques options de taxis locaux.',
-    'accommodation.label': 'Hébergement', 'accommodation.h3': 'Possibilités d’hébergement à proximité', 'accommodation.lead': 'Les invités organisent et réservent eux-mêmes leur hébergement. Voici quelques possibilités.', 'accommodation.disclaimer': 'Ces adresses sont des suggestions du lieu du mariage. Nous ne sommes affiliés à aucun de ces établissements et n’avons pas d’expérience personnelle avec eux.',
+    'accommodation.label': 'Hébergement', 'accommodation.h3': 'Possibilités d’hébergement à proximité', 'accommodation.lead': 'Pas envie de reprendre la route après la dernière chanson ? On vous a préparé une petite liste d’adresses à proximité. Vous pouvez réserver directement auprès de l’hébergement de votre choix.', 'accommodation.disclaimer': 'Ces adresses nous ont été suggérées par le lieu du mariage ; nous n’y avons pas séjourné nous-mêmes.',
     'accommodation.driebergen.h': 'Driebergen-Rijsenburg', 'accommodation.horst': 'Hôtel à Driebergen-Rijsenburg, avec parking et possibilités de petit-déjeuner.', 'accommodation.bergse': 'Hôtel à la lisière du parc national Utrechtse Heuvelrug avec plusieurs types de chambres.', 'accommodation.passage': 'Petit bed and breakfast à Driebergen-Rijsenburg, à distance de marche de Buitenplaats Sparrendaal.',
-    'accommodation.horst.one': 'Après la fête de mariage à Buitenplaats Sparrendaal, passez la nuit à Landgoed de Horst à Driebergen. Réveillez-vous le lendemain matin parmi les arbres, au chant des oiseaux, puis commencez la journée avec un copieux buffet de petit-déjeuner. Les tarifs commencent à 90 EUR par nuit, petit-déjeuner compris et hors taxe de séjour.',
-    'accommodation.horst.two': 'Landgoed de Horst est idéalement situé et dispose d’un parking gratuit. Un taxi peut être organisé par la réception, et l’hôtel propose également le Wi-Fi gratuit.',
-    'accommodation.bergse.full': 'L’Hôtel Bergse Bossen se trouve dans le parc national Utrechtse Heuvelrug et propose 65 chambres confortables donnant sur la verdure. L’hôtel est entièrement de plain-pied et offre différents types de chambres, notamment des chambres accessibles, familiales et des bungalows. Les tarifs commencent à 50 EUR par personne, petit-déjeuner compris. Pour réserver, contactez banqueting@bergsebossen.nl. Un code de réduction de 10% peut être disponible pour les invités du mariage, hors taxe de séjour ; contactez-nous lorsque vous souhaitez réserver afin que nous puissions vous l’envoyer.',
-    'accommodation.passage.full': 'B&B Passage | 3 chambres | B&B Passage se trouve à distance de marche de Buitenplaats Sparrendaal et propose trois chambres.',
+    'accommodation.horst.one': 'Un hôtel dans un domaine boisé tout près de Sparrendaal. Une bonne option si vous préférez un trajet court après la fête et un petit-déjeuner sans vous presser le lendemain. Il y a des chambres simples et doubles, et un parking sur place.',
+    'accommodation.horst.photo': 'Le manoir de Landgoed de Horst entouré d’arbres, avec un étang au premier plan',
+    'accommodation.bergse.photo': 'L’entrée de l’hôtel Bergse Bossen, avec ses marches et son enseigne sur le mur en bois',
+    'accommodation.bergse.full': 'Envie d’une balade en forêt le lendemain matin ? À Bergse Bossen, vous pouvez dormir au milieu des arbres, dans une chambre au rez-de-chaussée ou dans une tiny house. Pour réserver une chambre, écrivez à banqueting@bergsebossen.nl et indiquez le code ci-dessous pour bénéficier de 10 % de réduction.',
+    'accommodation.discount.reveal': 'Voir le code de réduction', 'accommodation.discount.label': 'Code de réduction :',
+    'accommodation.travel': 'Depuis Buitenplaats Sparrendaal', 'accommodation.website': 'Visiter le site',
+    'accommodation.car': 'En voiture', 'accommodation.walk': 'À pied', 'accommodation.crawl': 'En rampant',
+    'accommodation.horst.car-distance': '1,6 km', 'accommodation.horst.walk-distance': '1,5 km',
+    'accommodation.bergse.car-distance': '2,7 km', 'accommodation.bergse.walk-distance': '2,5 km',
+    'accommodation.passage.full': 'Vous préférez rentrer à pied après la fête ? Ce petit B&B au centre de Driebergen est le plus proche de Sparrendaal parmi les trois adresses. Il y a un jardin et une petite maisonnette pour une personne.',
     'accommodation.nearby.h': 'Dans les environs', 'accommodation.jans': 'Bed and breakfast à Langbroek, à environ 15 minutes de route du lieu.', 'accommodation.valk': 'Hôtel plus grand à Veenendaal avec chambres, espace bien-être et salle de fitness.', 'accommodation.overberg': 'Hôtel quatre étoiles à Overberg, à la lisière du parc national Utrechtse Heuvelrug.',
     'accommodation.amerongen.h': 'Amerongen', 'accommodation.gasthuys': 'Bed and breakfast de quatre chambres dans une ferme restaurée, petit-déjeuner compris.', 'accommodation.buitenlust': 'Restaurant avec cinq chambres d’hôtel à Amerongen.', 'accommodation.napoleonschuur': 'Cinq chambres design dans un bâtiment historique restauré à Amerongen.',
     'accommodation.wijk.h': 'Wijk bij Duurstede', 'accommodation.dijklodges': 'Cinq lodges sur un ancien domaine agricole, à environ dix minutes de route du lieu.',
@@ -534,21 +552,32 @@ const initSiteLoader = () => {
     return;
   }
 
-  if (window.__weddingSkipLoader) {
+  const revealPage = () => {
     document.body.classList.add('page-ready');
     document.body.removeAttribute('aria-busy');
-    loader.remove();
-    restoreScrollPosition(window.__weddingSavedScrollY || 0);
+    const hash = window.__weddingInitialHash;
+    const target = hash && document.getElementById(hash.slice(1));
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+    if (target) {
+      window.history.replaceState(window.history.state, '', hash);
+    }
+    if (target && navigationType !== 'reload' && navigationType !== 'back_forward') {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } else {
+      restoreScrollPosition(window.__weddingSavedScrollY || 0);
+    }
     document.dispatchEvent(new CustomEvent('site-ready'));
+  };
+
+  if (window.__weddingSkipLoader) {
+    loader.remove();
+    window.requestAnimationFrame(revealPage);
     return;
   }
 
   const finishLoading = () => {
-    document.body.classList.add('page-ready');
     loader.classList.add('is-ready');
-    document.body.removeAttribute('aria-busy');
-    restoreScrollPosition(window.__weddingSavedScrollY || 0);
-    document.dispatchEvent(new CustomEvent('site-ready'));
+    revealPage();
     window.setTimeout(() => loader.remove(), 1000);
   };
 
@@ -576,11 +605,6 @@ const initInitialHashGuard = () => {
 const initScrollPosition = () => {
   const storageKey = window.__weddingScrollKey || `wedding-scroll:${window.location.pathname}`;
   const savedScrollY = Number(sessionStorage.getItem(storageKey)) || 0;
-  const restore = () => {
-    if (savedScrollY > 0) {
-      restoreScrollPosition(savedScrollY);
-    }
-  };
   const save = () => sessionStorage.setItem(storageKey, String(window.scrollY));
 
   window.addEventListener('pagehide', save);
@@ -598,10 +622,8 @@ const initScrollPosition = () => {
     }
   });
 
-  if (document.getElementById('site-loader')) {
-    document.addEventListener('site-ready', restore, { once: true });
-  } else {
-    window.requestAnimationFrame(restore);
+  if (!document.getElementById('site-loader') && savedScrollY > 0) {
+    window.requestAnimationFrame(() => restoreScrollPosition(savedScrollY));
   }
 };
 
@@ -903,9 +925,9 @@ const initSite = () => {
   /* ------------------------------------------------------------------
      Init all
      ------------------------------------------------------------------ */
+  initInitialHashGuard();
   initScrollPosition();
   initSiteLoader();
-  initInitialHashGuard();
   initI18n();
   initPersonalInvitation();
   initStoryHearts();

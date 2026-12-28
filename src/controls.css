@@ -149,6 +149,12 @@
   display: none;
 }
 
+.wedding-petals-control .fui-Switch__indicator {
+  /* Fluent positions the thumb from the start edge, not the centered heading. */
+  text-align: start;
+  outline: 1px solid var(--site-text-muted);
+}
+
 .fluent-tabs-host > .fluent-provider {
   display: flex;
   justify-content: center;

@@ -219,6 +219,10 @@ section {
   position: relative;
 }
 
+#main-content > section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 /* --------------------------------------------------------------------------
    3. Skip link & focus styles
    -------------------------------------------------------------------------- */
@@ -1108,41 +1112,124 @@ section {
   margin: 0 auto 2rem;
   line-height: var(--site-line-height-prose);
 }
-.accommodation-directory h4 {
-  margin-bottom: 0.75rem;
+.accommodation-grid {
+  display: grid;
+  gap: 1.25rem;
 }
-.accommodation-option + .accommodation-option {
-  margin-top: 1.25rem;
+.accommodation-option {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--site-border);
+  border-radius: 0.85rem;
+  background: var(--site-surface);
 }
-.accommodation-option h3 {
-  margin-bottom: 0.35rem;
+.accommodation-option__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.8rem 0.8rem 0 0;
+  border-bottom: 1px solid var(--site-border);
+  background: linear-gradient(135deg, var(--site-surface-pressed), var(--site-accent-subtle));
+  color: var(--site-text-muted);
+  font-size: 2rem;
+  overflow: hidden;
+}
+.accommodation-option__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.accommodation-option__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.accommodation-option h3,
+.accommodation-option p {
+  margin: 0;
 }
 .accommodation-option p {
-  margin-bottom: 0;
   font-size: 0.9rem;
   line-height: var(--site-line-height-prose);
 }
-.accommodation-directory a {
-  color: var(--clr-rock);
-  font-weight: 500;
+.accommodation-option__travel {
+  color: var(--site-text-muted);
+  font-size: 0.875rem;
 }
-.accommodation-directory a:hover,
-.accommodation-directory a:focus {
-  color: var(--clr-moss);
+.accommodation-option__travel dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.4rem 0 0;
+}
+.accommodation-option__travel dd {
+  margin: 0;
+}
+.accommodation-option__action {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+@media (min-width: 768px) {
+  .accommodation-option {
+    flex-direction: row;
+  }
+  .accommodation-option__media {
+    flex: 0 0 34%;
+    aspect-ratio: auto;
+    border-right: 1px solid var(--site-border);
+    border-bottom: 0;
+    border-radius: 0.8rem 0 0 0.8rem;
+  }
+  .accommodation-option__body {
+    min-width: 0;
+  }
+}
+.accommodation-discount summary {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.3125rem 0.75rem;
+  border: 1px solid var(--site-accent);
+  border-radius: 0.5rem;
+  color: var(--site-on-accent);
+  background: var(--site-accent);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.accommodation-discount summary::-webkit-details-marker {
+  display: none;
+}
+.accommodation-discount summary > span {
+  grid-area: 1 / 1;
+}
+.accommodation-discount:not([open]) .accommodation-discount__code,
+.accommodation-discount[open] .accommodation-discount__prompt {
+  visibility: hidden;
+}
+.accommodation-discount summary:hover {
+  background: var(--site-accent-hover);
+}
+.accommodation-discount__code strong {
+  user-select: text;
 }
 .accommodation-page {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-}
-.accommodation-page .navbar-wedding {
-  position: relative;
-  z-index: 10;
-  background-color: rgb(from var(--clr-rock) r g b / 0.95);
-}
-.accommodation-page .lang-switcher {
-  position: relative;
-  z-index: 11;
+  /* Clip horizontal overflow without creating a scroll container for the navbar. */
+  overflow-x: clip;
 }
 .accommodation-page main {
   flex: 1;
@@ -1405,35 +1492,6 @@ section {
   color: var(--clr-stone);
 }
 @media (max-width: 575.98px) {
-  .accommodation-page .navbar-wedding {
-    padding-block: 0.75rem !important;
-  }
-  .accommodation-page .navbar-wedding .container {
-    flex-wrap: nowrap;
-    gap: 0.65rem;
-  }
-  .accommodation-page .navbar-wedding .navbar-brand {
-    flex: 1 1 auto;
-    min-width: 0;
-    font-size: 1.1rem;
-  }
-  .accommodation-page .navbar-wedding .container > .d-flex {
-    flex: 0 0 auto;
-    width: auto;
-    justify-content: flex-end;
-    gap: 0.5rem;
-  }
-  .accommodation-page .navbar-wedding .container > .d-flex > .btn-rsvp {
-    flex: 0 0 auto;
-    min-width: 0;
-    margin-right: 0 !important;
-    padding-inline: 0.55rem;
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
-  .accommodation-page .navbar-wedding .container > .d-flex > .lang-switcher {
-    flex: 0 0 auto;
-  }
   .dresscode-guide-section,
   .dresscode-list-card {
     padding: 1.2rem;

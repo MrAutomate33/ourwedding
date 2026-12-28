@@ -3,8 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
-<!-- Restore scroll position and skip the loader when returning from another site page. -->
-<script>history.scrollRestoration='manual';window.__weddingScrollKey=`wedding-scroll:${location.pathname}`;window.__weddingSavedScrollY=Number(sessionStorage.getItem(window.__weddingScrollKey))||0;window.__weddingSkipLoader=sessionStorage.getItem('wedding-skip-loader')===location.pathname;if(window.__weddingSkipLoader){sessionStorage.removeItem('wedding-skip-loader');document.documentElement.classList.add('skip-site-loader');}if(window.location.hash)history.replaceState(null,'',location.pathname+location.search);</script>
+<!-- Defer fragment scrolling until the loader releases the page. -->
+<script>
+  history.scrollRestoration = 'manual';
+  window.__weddingScrollKey = `wedding-scroll:${location.pathname}`;
+  window.__weddingSavedScrollY = Number(sessionStorage.getItem(window.__weddingScrollKey)) || 0;
+  window.__weddingSkipLoader = sessionStorage.getItem('wedding-skip-loader') === location.pathname;
+  if (window.__weddingSkipLoader) {
+    sessionStorage.removeItem('wedding-skip-loader');
+    document.documentElement.classList.add('skip-site-loader');
+  }
+  window.__weddingInitialHash = location.hash;
+  if (window.__weddingInitialHash) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mariëlle &amp; Jérémy · 26 May 2027</title>
 <meta name="description" content="Join Mariëlle &amp; Jérémy as they celebrate their wedding on 26 May 2027. From a proposal in Kerlingarfjöll, Iceland, to forever — find our story, schedule, [...]">

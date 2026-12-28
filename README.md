@@ -34,6 +34,17 @@ Buttons have filled, themed backgrounds; island wrappers remain transparent.
 Information cards use translucent color without backdrop blur.
 Section content and decorative gift rain stay below the fixed navigation.
 Menus and the mobile drawer retain their separate overlay layers.
+The Fluent header keeps the full section menu on the wedding page. The dress
+code and accommodation pages show a Back link and the language picker instead.
+The Hotel Bergse Bossen discount code uses a native, keyboard-accessible
+spoiler after the website and Google Maps buttons. It reveals the code in
+place and works without JavaScript.
+Accommodation cards stack vertically, with the photo or placeholder beside the
+details on larger screens and above them on mobile. Each card lists driving and
+walking times and distances from Sparrendaal. The crawl row shows the same
+distance as walking and estimates the time at 1–2 km/h. The Google Maps and
+website buttons sit together.
+Use local, responsive WebP photos with translated alt text for accommodation cards.
 
 Headings use Playfair Display; body text and Fluent controls use Inter. Proposal
 photos use the Fluent Carousel with five-second looping autoplay and manual controls.
@@ -65,6 +76,8 @@ Petals loop only while the section is visible, respect reduced motion, and
 can be turned on or off with the Show petals switch above the schedule.
 The wind game shows only the microphone button in its mobile layout; the
 desktop layout also offers the manual Hold for wind button.
+The Microsoft Forms RSVP embed loads when its panel first comes into view,
+after the site loader finishes. Guests can also open the form in a separate tab.
 
 The Journey terrain uses a transparent, 3x-resolution WebP texture for sharp,
 fast scrolling; the SVG is retained as its editable source. Re-render from the
