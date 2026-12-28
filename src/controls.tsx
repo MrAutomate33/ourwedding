@@ -5,7 +5,7 @@ import {
   AriaLiveAnnouncer, Button, Carousel, CarouselButton, CarouselCard, CarouselNav, CarouselNavButton,
   CarouselSlider, CarouselViewport, DrawerBody, DrawerHeader, DrawerHeaderTitle, FluentProvider,
   Menu, MenuButton, MenuItemLink, MenuItemRadio, MenuList, MenuPopover, MenuTrigger,
-  OverlayDrawer, ProgressBar, Tab, TabList,
+  OverlayDrawer, ProgressBar, Switch, Tab, TabList,
 } from '@fluentui/react-components';
 import {
   ArrowUpRegular, DismissRegular, MicRegular, NavigationRegular, PauseRegular, PlayRegular, Speaker2Regular, WeatherSquallsRegular,
@@ -521,7 +521,7 @@ function WindControls({ game, meter, status }: { game: HTMLElement; meter: HTMLE
     {createPortal(t(statusKey), status)}
     <Button appearance="primary" icon={<MicRegular />} disabled={listening || requesting || resources.current.won}
       onClick={startMicrophone}>{t('wind.start', 'Gebruik microfoon')}</Button>
-    <Button appearance="secondary" className="fluent-on-dark" icon={<WeatherSquallsRegular />}
+    <Button appearance="secondary" className="fluent-on-dark wind-game__fallback" icon={<WeatherSquallsRegular />}
       disabled={resources.current.won}
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -561,14 +561,13 @@ function ProposalPronunciation({ audio }: { audio: HTMLAudioElement }) {
 
 function WeddingPetalsControl({ section }: { section: HTMLElement }) {
   const { t } = useLanguage();
-  const [hidden, setHidden] = useState(false);
+  const [showPetals, setShowPetals] = useState(() => !section.hasAttribute('data-petals-off'));
   return (
-    <Button appearance="subtle" size="small" onClick={() => {
-      section.toggleAttribute('data-petals-off', !hidden);
-      setHidden(!hidden);
-    }}>
-      {hidden ? t('wedding.petals.show', 'Bloemblaadjes tonen') : t('wedding.petals.hide', 'Bloemblaadjes verbergen')}
-    </Button>
+    <Switch label={t('wedding.petals.show', 'Bloemblaadjes tonen')} checked={showPetals}
+      onChange={(_, { checked }) => {
+        section.toggleAttribute('data-petals-off', !checked);
+        setShowPetals(checked);
+      }} />
   );
 }
 

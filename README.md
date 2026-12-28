@@ -62,7 +62,9 @@ use a translucent version of the section's base color so the artwork and petals
 show through faintly without fading the schedule text. The fill and row dividers
 fade to transparent at the sides.
 Petals loop only while the section is visible, respect reduced motion, and
-can be hidden with the control above the schedule.
+can be turned on or off with the Show petals switch above the schedule.
+The wind game shows only the microphone button in its mobile layout; the
+desktop layout also offers the manual Hold for wind button.
 
 The Journey terrain uses a transparent, 3x-resolution WebP texture for sharp,
 fast scrolling; the SVG is retained as its editable source. Re-render from the
