@@ -86,8 +86,10 @@ First Meeting, First Date, and Iceland Adventure show two labeled perspectives.
 The separate Proposal at Kerlingarfjöll section uses the same design alongside
 the photo carousel. Replace the `journey.itemN.jeremy` and `journey.itemN.marielle`
 entries (`N` is 1, 2, or 6) for the timeline, `proposal.perspective.jeremy`
-and `proposal.perspective.marielle` for the overall proposal, or
-`proposal.moment.jeremy` and `proposal.moment.marielle` for The Moment.
+and `proposal.perspective.marielle` for The Answer, or
+the `proposal.moment.jeremy.*` paragraphs and `proposal.moment.marielle` for The Moment.
+The Journey There uses a single, labeled Jérémy perspective with
+paragraphs under `proposal.journey.*`.
 Update all three language dictionaries in `js/script.js` when the stories are available; the HTML text
 in `wedding.html` is the Dutch fallback. To add perspectives to another
 milestone, copy its `timeline-perspectives` block into that milestone's
